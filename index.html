@@ -49,211 +49,139 @@
 <!-- ───────────────────────────── TÜRKÇE ───────────────────────────── -->
 <article id="tr" lang="tr">
 <h1>Lala Gizlilik Politikası</h1>
-<p class="meta"><strong>Son güncelleme:</strong> 10 Kasım 2026</p>
-<p class="meta"><strong>Veri sorumlusu:</strong> PolatTech (Lala Android uygulamasının geliştiricisi), Türkiye</p>
+
+<p class="meta"><strong>Son güncelleme:</strong> 21 Kasım 2026</p>
+
+<p class="meta"><strong>Veri sorumlusu:</strong> PolatTech (Lala Android uygulamasının geliştiricisi), Türkiye.</p>
+
 <p class="meta"><strong>İletişim:</strong> <a href="mailto:yusufplt0109@gmail.com">yusufplt0109@gmail.com</a></p>
 
 <h2>1. Kısaca</h2>
+
 <div class="summary">
-<p>Lala, Android telefonunda çalışan Türkçe bir kişisel asistandır. Temel ilkesi şudur: <strong>verilerin telefonunda
-kalır; sohbet buluta yalnız senin açık izninle çıkar.</strong> Tek varsayılan istisna sesli giriştir: internet varken
-sesin, yazıya çevrilmek üzere telefonunun ses tanıma servisine gider; bunu Ayarlar'dan kapatabilirsin (bölüm 3). Bizim sunucumuz yoktur: konuşmaların,
-notların, hatırlatıcıların bize gönderilmez. Lala'da hesap açılmaz; kayıt, e-posta ya da parola istenmez. Aşağıda
-hangi verinin nerede durduğu, hangi durumda telefondan çıktığı ve nasıl silindiği yazıyor.</p>
+<p>Lala, Android telefonunda çalışan Türkçe ve İngilizce bir kişisel asistandır. Temel ilkesi şudur: <strong>verilerin telefonunda kalır; sohbet buluta yalnız senin açık izninle çıkar.</strong> Tek varsayılan istisna sesli giriştir: internet varken sesin, yazıya çevrilmek üzere telefonunun ses tanıma servisine gider; internet yokken telefonda çevrilir (bölüm 3). Bizim sunucumuz yoktur: konuşmaların, notların, hatırlatıcıların bize gönderilmez. Lala'da hesap açılmaz; kayıt, e-posta ya da parola istenmez. Aşağıda hangi verinin nerede durduğu, hangi durumda telefondan çıktığı ve nasıl silindiği yazıyor.</p>
 </div>
 
 <h2>2. Telefonunda kalan veriler</h2>
+
 <p>Şunlar yalnız telefonunda, şifreli bir veritabanında (SQLCipher; anahtarı Android Keystore korur) saklanır:</p>
+
 <ul>
-  <li>Sohbet özetleri, Hakkımda bilgilerin (ad, şehir, doğum günü, yakınların) ve "hatırla" dediğin notlar. Geçmiş
-    sohbet saklanmaz: sohbet bitince metni özeti çıkarıldıktan sonra silinir.</li>
+  <li>Sohbet özetleri, Hakkımda bilgilerin (ad, şehir, doğum günü, yakınların) ve "hatırla" dediğin notlar. Geçmiş sohbet saklanmaz: sohbet bitince metni özeti çıkarıldıktan sonra silinir.</li>
   <li>Hatırlatıcılar, alarmlar, rutinler, alışveriş listesi, alışkanlıklar, kelime kartları ve çalışma sayaçları.</li>
   <li>Kayıtlı yerler (etiket, adres, koordinat) ve Lala'nın başlattığı yol tariflerinin geçmişi (90 gün).</li>
-  <li>Lala'nın senin adına yaptığı eylemlerin kaydı (30 gün): Ayarlar › Gizlilik ve veriler › Eylem geçmişi.</li>
-  <li>Bağlayıcıların (Home Assistant, Notion, web servisi, SSH sunucusu) adresleri, istek ve komut şablonları,
-    tetik cümleleri ve SSH sunucusunun ilk bağlantıda sabitlenen parmak izi. Erişim anahtarları, ek başlıklar ve bu
-    telefonun SSH anahtarı ayrıca şifreli tercihlerde durur; SSH anahtarının gizli yarısı telefondan çıkmaz.</li>
-  <li>Bağlam hafızası (her kaynak ayrı açılır, hepsi varsayılan kapalı; 90 gün): Lala'yı kullanırken görülen yerler
-    (yaklaşık 200 metrelik alanın merkezi; arka planda konum okunmaz), hangi uygulamayı günde ne kadar kullandığın
-    (uygulama adı ve süre; içerik yok), Health Connect'ten günlük adım ve uyku saatleri, saat başı gelen bildirim
-    sayısı (uygulama adı ve içerik yok) ve bunlardan telefonda çıkarılan düzen (sık gidilen yerler, çalışma saatleri,
-    ortalama uyku, adım ve ekran süresi).</li>
+  <li>Lala'nın senin adına yaptığı eylemlerin kaydı (30 gün). Ayarlar › Gizlilik ve veriler'de yalnız son 24 saatteki onaylı eylemlerin sayısı görünür.</li>
+  <li>Bağlayıcıların (Home Assistant, Notion, web servisi, SSH sunucusu) adresleri, istek ve komut şablonları, tetik cümleleri ve SSH sunucusunun ilk bağlantıda sabitlenen parmak izi. Erişim anahtarları, ek başlıklar ve bu telefonun SSH anahtarı ayrıca şifreli tercihlerde durur; SSH anahtarının gizli yarısı telefondan çıkmaz.</li>
+  <li>Bağlam hafızası (her kaynak ayrı kapatılabilir; izni zaten verilmiş kaynak kendiliğinden açılır, bunun için yeni izin istenmez; elle kapattığın kaynak bir daha kendiliğinden açılmaz; 90 gün): Lala'yı kullanırken görülen yerler (yaklaşık 200 metrelik alanın merkezi; arka planda konum okunmaz), hangi uygulamayı günde ne kadar kullandığın (uygulama adı ve süre; içerik yok), Health Connect'ten günlük adım ve uyku saatleri, saat başı gelen bildirim sayısı (uygulama adı ve içerik yok) ve bunlardan telefonda çıkarılan düzen (sık gidilen yerler, çalışma saatleri, ortalama uyku, adım ve ekran süresi).</li>
 </ul>
-<p>Bağlam hafızası hiçbir sunucuya, buluttaki yapay zekâya ya da analiz hizmetine gönderilmez. Sabah özetini açarsan
-(varsayılan kapalı; kulaklığı ilk taktığında bir kez sorulur) Lala sabah 08.00–11.00 arasında kulaklık takıldığında
-takvimindeki sıradaki etkinliği, yola bırakman gereken payı ve uykunu yalnız kulaklıktan sesli okur; yol süresi kayıtlı
-"Ev"den kuş uçuşu tahmindir, trafik verisi kullanılmaz.</p>
-<p><strong>Health Connect verileri:</strong> Lala Health Connect'ten yalnız adım sayısını ve uyku oturumlarının başlangıç
-ve bitişini OKUR; Health Connect'e hiçbir şey yazmaz. Bu veriler yalnız sabah özetinde ve Bağlam hafızası sayfasında
-sana gösterilmek için kullanılır, telefonda şifreli olarak 90 gün tutulur, kimseyle paylaşılmaz, satılmaz, buluta
-gönderilmez, reklam, kredi, sigorta ya da işe alım kararları için kullanılmaz. Ayarlar › Gizlilik ve veriler ›
-Bağlam hafızası'ndan silebilir, izni Health Connect'ten geri alabilirsin. Lala yalnız uygulama açıkken okur; arka
-planda okuma izni istemez.</p>
-<p>Bildirim, ekran, pano ve e-posta içeriği içeren yanıtlar en çok 10 dakika tutulur, sonra silinir. Notların
-Lala'da kopyası tutulmaz: not, telefonunun not uygulamasına gönderilir.</p>
-<p>Yapay zekâ modeli telefonunda çalışır. Modeli indirmeyi seçersen dosya Hugging Face'ten iner; bu sırada Hugging
-Face IP adresini görür.</p>
+
+<p>Bağlam hafızası hiçbir sunucuya, buluttaki yapay zekâya ya da analiz hizmetine gönderilmez. Sabah özetini açarsan (varsayılan kapalı; kulaklığı ilk taktığında bir kez sorulur) Lala sabah 08.00–11.00 arasında kulaklık takıldığında takvimindeki sıradaki etkinliği, yola bırakman gereken payı ve uykunu yalnız kulaklıktan sesli okur; yol süresi kayıtlı "Ev"den kuş uçuşu tahmindir, trafik verisi kullanılmaz.</p>
+
+<p><strong>Health Connect verileri:</strong> Lala Health Connect'ten yalnız adım sayısını ve uyku oturumlarının başlangıç ve bitişini OKUR; Health Connect'e hiçbir şey yazmaz. Bu veriler yalnız sabah özetinde ve Bağlam hafızası sayfasında sana gösterilmek için kullanılır, telefonda şifreli olarak 90 gün tutulur, kimseyle paylaşılmaz, satılmaz, buluta gönderilmez, reklam, kredi, sigorta ya da işe alım kararları için kullanılmaz. Ayarlar › Gizlilik ve veriler › Bağlam hafızası'ndan silebilir, izni Health Connect'ten geri alabilirsin. Lala yalnız uygulama açıkken okur; arka planda okuma izni istemez.</p>
+
+<p>Bildirim, ekran, pano ve e-posta içeriği içeren yanıtlar en çok 10 dakika tutulur, sonra silinir. Notların Lala'da kopyası tutulmaz: not, telefonunun not uygulamasına gönderilir.</p>
+
+<p>Yapay zekâ modeli telefonunda çalışır. Modeli indirmeyi seçersen dosya Hugging Face'ten iner; bu sırada Hugging Face IP adresini görür.</p>
 
 <h2>3. Mikrofon ve ses</h2>
+
 <ul>
-  <li><strong>Sesli komut ve sesli soru:</strong> söylediğin cümle yazıya çevrilir; ses dosyaya kaydedilmez. İnternet
-    varken ses, yazıya çevrilmek üzere telefonunun ses tanıma servisine gider (çoğu telefonda Google) ve Lala bunu sana
-    bir kez söyler; o servisin koşulları geçerlidir. Rehberin bu servise verilmez; söylediğin ad sesinle birlikte gider. İnternet yokken ya da
-    Ayarlar › Ses ve uyandırma'dan "Yüksek doğruluklu tanıma"yı kapatırsan, Türkçe paketi kurulu cihaz içi ses tanıma
-    kullanılır ve ses telefondan çıkmaz. Telefonunda cihaz içi tanıma yoksa ses yine servise gider. "Hey Lala" dedikten
-    hemen sonraki söz, sözün başı düşmesin diye internet varken de telefonda çevrilir.</li>
-  <li><strong>"Hey Lala" (isteğe bağlı, varsayılan kapalı):</strong> açarsan mikrofon kalıcı bir bildirimle arka
-    planda dinler. Uyandırma sözünün algılanması tamamen telefonda yapılır; uyanana kadar hiçbir ses telefondan
-    çıkmaz.</li>
-  <li><strong>"Sesimi tanısın" (isteğe bağlı):</strong> kayıtta söylediklerinden telefonda bir ses izi hesaplanır
-    (sesinden çıkan sayılar); kayıtların kendisi saklanmaz. Ses izi şifreli bir dosyada durur, yedeğe ve cihaz
-    aktarımına girmez, telefondan çıkmaz. "Kaydı sil" ve "Tüm verileri sil" onu da siler.</li>
-  <li><strong>Kilitliyken arama ve mesaj (isteğe bağlı):</strong> konuşmacı modelini indirirsen (dosya Hugging
-    Face'ten iner; bu sırada Hugging Face IP adresini görür) ve sesin kayıtlı sesinle en az %95 güvenle eşleşirse,
-    telefon kilitliyken arama, SMS ve WhatsApp mesajı kilidi açmadan yapılır. Eşleştirme tamamen telefonda yapılır;
-    ses telefondan çıkmaz. Bu bir kilit güvenliği değildir: sesini taklit eden ya da kaydını oynatan biri de kabul
-    edilebilir. İstemezsen Ayarlar › Ses ve uyandırma › Kilitliyken arama ve mesaj'dan kapat.</li>
-  <li><strong>Canlı konuşma (isteğe bağlı, ayrı izin, varsayılan kapalı):</strong> açarsan sesli sohbet sırasında
-    <strong>ham sesin</strong> seçtiğin şirkete (Google ya da OpenAI) gider ve maskelenemez. Komutlar ("alarm kur",
-    "Ahmet'i ara") bu durumda da telefonda yapılır. Kişisel içerik okuyan işler (bildirim, e-posta, ekran) canlı
-    oturuma verilmez. Canlı konuşma açıkken canlı kamerayı da açarsan saniyede bir kamera karesi aynı şirkete gider;
-    kareler Lala'da kaydedilmez ve sohbet belleğine yazılmaz.</li>
+  <li><strong>Sesli komut ve sesli soru:</strong> söylediğin cümle yazıya çevrilir; ses dosyaya kaydedilmez. İnternet varken ses, yazıya çevrilmek üzere telefonunun ses tanıma servisine gider (çoğu telefonda Google) ve Lala bunu sana bir kez söyler; o servisin koşulları geçerlidir. Rehberin bu servise verilmez; söylediğin ad sesinle birlikte gider. Bunun için ayrı bir anahtar yoktur. Tanıma uygulamanın dilinde yapılır (Türkçe ya da ABD İngilizcesi). İnternet yokken o dilin paketi kurulu cihaz içi ses tanıma kullanılır ve ses telefondan çıkmaz. Telefonunda cihaz içi tanıma yoksa ses yine servise gider. "Hey Lala" dedikten hemen sonraki söz, sözün başı düşmesin diye internet varken de telefonda çevrilir.</li>
+  <li><strong>Okuma sesi:</strong> okunacak metin (bulutun yanıtı dahil) okunmak için hiçbir yere gönderilmez. Türkçede Lala, uygulamayla gelen ve telefonda çalışan tek bir yapay sesle okur; internet yokken de aynı sesle. İngilizcede ve bu ses açılamadığında (ya da cümlede yabancı dilde bir bölüm varsa) telefonun kendi okuma motoru kullanılır ve Lala yalnız telefonda kurulu, internet gerektirmeyen bir ses seçer; o dilde böyle bir ses yoksa okumaz, yanıt yazı olarak kalır. Tek istisna: okuma motoru ses listesini vermiyorsa Lala sesin telefonda mı çalıştığını doğrulayamaz ve motorun o dildeki varsayılan sesini kullanır. Canlı sesli sohbette ise seçtiğin şirketin kendi kadın sesi konuşur (bu ses o şirketin sunucusunda üretilir).</li>
+  <li><strong>"Hey Lala" (isteğe bağlı, varsayılan kapalı):</strong> açarsan mikrofon kalıcı bir bildirimle arka planda dinler. Uyandırma sözünün algılanması tamamen telefonda yapılır; uyanana kadar hiçbir ses telefondan çıkmaz.</li>
+  <li><strong>"Sesimi tanısın" (isteğe bağlı):</strong> kayıtta söylediklerinden telefonda bir ses izi hesaplanır (sesinden çıkan sayılar); kayıtların kendisi saklanmaz. Ses izi şifreli bir dosyada durur, yedeğe ve cihaz aktarımına girmez, telefondan çıkmaz. "Kaydı sil" ve "Tüm verileri sil" onu da siler.</li>
+  <li><strong>Kilitliyken arama ve mesaj (isteğe bağlı):</strong> konuşmacı modelini indirirsen (dosya Hugging Face'ten iner; bu sırada Hugging Face IP adresini görür) ve sesin kayıtlı sesinle en az %95 güvenle eşleşirse, telefon kilitliyken arama, SMS ve WhatsApp mesajı kilidi açmadan yapılır. Eşleştirme tamamen telefonda yapılır; ses telefondan çıkmaz. Bu bir kilit güvenliği değildir: sesini taklit eden ya da kaydını oynatan biri de kabul edilebilir. İstemezsen Ayarlar › Ses ve uyandırma › Kilitliyken arama ve mesaj'dan kapat.</li>
+  <li><strong>Canlı konuşma (isteğe bağlı, ayrı izin, varsayılan kapalı):</strong> açarsan sesli sohbet sırasında <strong>ham sesin</strong> seçtiğin şirkete (Google ya da OpenAI) gider ve maskelenemez. Komutlar ("alarm kur", "Ahmet'i ara") bu durumda da telefonda yapılır. Kişisel içerik okuyan işler (bildirim, e-posta, ekran) canlı oturuma verilmez. Canlı konuşma açıkken canlı kamerayı da açarsan saniyede bir kamera karesi aynı şirkete gider; kareler Lala'da kaydedilmez ve sohbet belleğine yazılmaz. Şirket, söylediklerinin yazıya dökümünü uygulamanın dilinde çıkarır.</li>
+  <li><strong>Lala'yı İngilizce kullanıyorsan:</strong> İngilizce komutların telefonda Türkçe komuta çevrilip telefonda yapılır; bunun için hiçbir şey gönderilmez. Bulut açıkken buluta senin yazdığın ya da söylediğin özgün cümle aynı maskelemeyle gider; giden veri Türkçedekiyle aynıdır.</li>
 </ul>
 
 <h2>4. Bulut (isteğe bağlı, varsayılan kapalı)</h2>
-<p>Bulutu rıza ekranından açarsan Lala sohbeti, bilgi sorularını ve güncel bilgi sorularını (web aramalı yanıt)
-bulutta yanıtlar; telefonunda model olsa da. Komutların ve dolaylı isteklerin ("biraz sesli bir şey aç") her zaman
-telefonda yorumlanır. Bulut kapalıyken telefondaki model sohbet etmez ve bilgi sorusu yanıtlamaz; yalnız komutları
-yapar.</p>
+
+<p>Bulutu rıza ekranından açarsan Lala sohbeti, bilgi sorularını ve güncel bilgi sorularını (web aramalı yanıt) bulutta yanıtlar; telefonunda model olsa da. Komutların ve dolaylı isteklerin ("biraz sesli bir şey aç") her zaman telefonda yorumlanır. Bulut kapalıyken telefondaki model sohbet etmez ve bilgi sorusu yanıtlamaz; yalnız komutları yapar.</p>
+
 <ul>
-  <li><strong>Kime gider:</strong> Lala hesabını kullanıyorsan Google'a (Gemini, Firebase AI Logic üzerinden). Kendi
-    API anahtarını girdiysen anahtarın şirketine: Google (Gemini), Anthropic (Claude) ya da OpenAI (ChatGPT). Kendi
-    anahtarında o şirketle senin aranızdaki koşullar geçerlidir.</li>
-  <li><strong>Ne gider:</strong> yazdığın mesaj, o sohbetin son birkaç mesajı, kısa sohbet özeti ve Hakkımda'dan yalnız
-    adın ve yaşadığın şehir. Güncel bilgi sorusunda yalnız arama sorgusu. Şehir söylemeden hava sorduğunda yer
-    telefonunun konumundan bulunur; bu yerin adı buluta gitmez, buluttaki yapay zekâ havayı yer adı olmadan görür.</li>
-  <li><strong>Ekran sorusu (ayrı izin):</strong> telefonunda model hazır değilken "ekranda ne var" gibi bir soru
-    sorarsan, ekrandaki yazıların kısa özetinin buluta gönderilip gönderilmeyeceği bir kez sorulur. Kabul edersen
-    yalnız o özet gider (düğme adları, saat ve reklam yazıları çıkarılmış hâlde); sağlık, kimlik, banka ya da adres
-    bilgisi geçen ekran hiç gönderilmez. Banka ve cüzdan uygulamaları ile parola alanları zaten okunmaz. Ayarlar ›
-    Bulut'tan kapatabilirsin.</li>
-  <li><strong>Öğretmen ve kaynaklar (ayrı izin):</strong> Öğren'de seçtiğin kaynaklarla ders aldığında ya da kart, sınav veya çalışma kılavuzu istediğinde, kaynakların metninin buluta gönderilip gönderilmeyeceği bir kez sorulur. Kabul edersen seçtiğin kaynakların metninin tamamı (çok uzun kaynakta soruyla ilgili sayfalar; numaralar maskeli) ve o dersteki yazdıkların gider; kimlik, banka ya da parola sözü geçen sayfa hiç gönderilmez. Bu izin açıkken kartları, sınav sorularını ve çalışma kılavuzunu bulut yazar; kapalıyken kartı ve sınavı telefondaki model yazar. Ders sohbet geçmişine ve uzun süreli belleğe yazılmaz. Ayarlar › Bulut'tan kapatabilirsin. PDF'lerin telefonda okunur ve saklanır.</li>
+  <li><strong>Kime gider:</strong> Lala hesabını kullanıyorsan Google'a (Gemini, Firebase AI Logic üzerinden). Kendi API anahtarını girdiysen anahtarın şirketine: Google (Gemini), Anthropic (Claude) ya da OpenAI (ChatGPT). Kendi anahtarında o şirketle senin aranızdaki koşullar geçerlidir.</li>
+  <li><strong>Ne gider:</strong> yazdığın mesaj, o sohbetin son birkaç mesajı, kısa sohbet özeti ve Hakkımda'dan yalnız adın ve yaşadığın şehir. Güncel bilgi sorusunda yalnız arama sorgusu. Şehir söylemeden hava sorduğunda yer telefonunun konumundan bulunur; bu yerin adı buluta gitmez, buluttaki yapay zekâ havayı yer adı olmadan görür.</li>
+  <li><strong>Ekran sorusu (ayrı izin):</strong> telefonunda model hazır değilken "ekranda ne var" gibi bir soru sorarsan, ekrandaki yazıların kısa özetinin buluta gönderilip gönderilmeyeceği bir kez sorulur. Kabul edersen yalnız o özet gider (düğme adları, saat ve reklam yazıları çıkarılmış hâlde); sağlık, kimlik, banka, kart, parola ya da adres sözü geçen ekran hiç gönderilmez. Banka ve cüzdan uygulamaları ile parola alanları zaten okunmaz. Ayarlar › Bulut'tan kapatabilirsin.</li>
+  <li><strong>Öğretmen ve kaynaklar (ayrı izin):</strong> Öğren'de seçtiğin kaynaklarla ders aldığında ya da kart, sınav veya çalışma kılavuzu istediğinde, kaynakların metninin buluta gönderilip gönderilmeyeceği bir kez sorulur. Kabul edersen seçtiğin kaynakların metninin tamamı (çok uzun kaynakta soruyla ilgili sayfalar; numaralar maskeli) ve o dersteki yazdıkların gider; kimlik, banka, kart ya da parola sözü geçen sayfa hiç gönderilmez. Bu izin açıkken kartları, sınav sorularını ve çalışma kılavuzunu bulut yazar; kapalıyken kartı ve sınavı telefondaki model yazar. Ders sohbet geçmişine ve uzun süreli belleğe yazılmaz. Ayarlar › Bulut'tan kapatabilirsin. PDF'lerin telefonda okunur ve saklanır.</li>
   <li><strong>Konuşma pratiği:</strong> Öğren'deki "Konuş" kipi canlı konuşmayla olur; bu izin ve canlı konuşma izni ikisi de açık olmalı. Sesin canlı olarak şirkete gider, kaynaklarının maskeli metninden bir bölüm (en çok 24.000 harf) de oturuma eklenir. Konuşma kaydedilmez ve sohbet geçmişine yazılmaz.</li>
-  <li><strong>Okuma sesi:</strong> bulut açıkken bulutun yanıtı ve Lala'nın sabit, yer tutucusuz hazır cümleleri Gemini TTS ile okunur. Hazır cümlelerin sesi bir kez üretilip telefonda saklanır. Telefonun ürettiği değişkenli metin, bildirim, e-posta ve ekran içeriği buluta gitmez; telefondaki sabit sesle okunur. Claude ve ChatGPT anahtarında bu yol yoktur.</li>
-  <li><strong>Sahte arama:</strong> &quot;Sahte aramada konuşma&quot; ve canlı konuşma izni açıksa arama cevaplanınca arayan bulutta canlı konuşur. Sesin canlı olarak şirkete gider; arayan adı ve yazdığın senaryo maskeli gider. Profil, geçmiş ve araç verilmez; konuşma kaydedilmez ve sohbet geçmişine yazılmaz. Senaryo telefonda şifreli saklanır.</li>
+  <li><strong>Sahte arama:</strong> canlı konuşma izni açıksa sahte arama cevaplanınca arayan bulutta canlı konuşur. Sesin canlı olarak şirkete gider; arayan adı ve yazdığın senaryo maskeli gider. Profil, geçmiş ve araç verilmez; konuşma kaydedilmez ve sohbet geçmişine yazılmaz. Canlı konuşma izni yoksa arayan senaryonun metnini telefondaki sesle okur ve hiçbir şey telefondan çıkmaz. Senaryo telefonda şifreli saklanır.</li>
   <li><strong>Çevirmen:</strong> yüz yüze çeviri canlı konuşmayla olur: canlı konuşma izni açık olmalı ve ilk açılışta karşındakinin sesinin de gideceği ayrıca bir kez sorulur. Çevirmen açıkken mikrofon iki kişiyi de dinler; senin ve karşındakinin ham sesi çeviri için seçtiğin şirkete (Google ya da OpenAI) gider ve maskelenemez. Başlamadan karşındakine söylemeni isteriz; ekranın onun tarafında da bu yazar. Oturuma metin olarak yalnız iki dilin adını taşıyan çeviri talimatı gider; bağlantı yenilenince son 6 konuşmanın sözü ve çevirisi maskelenerek yeniden verilir. Profilin, adın, şehrin, belleğin ve araç verilmez. Konuşma kaydedilmez, sohbet geçmişine ve belleğe yazılmaz; çevirmeni kapatınca ekrandaki döküm de silinir. Ekran kapanınca mikrofon kapanır ve telefon kilitliyken yeniden açılmaz. Telefonda yalnız son kullandığın dil, sesli / yazı kipi ve onayın saklanır. Claude anahtarında çevirmen yoktur.</li>
-  <li><strong>Ne ASLA gitmez:</strong> uzun süreli bellek; bildirim, pano ve e-posta içeriği; konum (telefonunun
-    konumundan bulunan yerin adı da); rehber; doğum
-    günün ve yakınların; akıllı ev cihaz adları; PDF'lerin (öğretmen izniyle seçtiğin kaynaklar dışında), kartların ve
-    sınav sonuçların. Telefon numarası, e-posta adresi, IBAN, kimlik numarası ve kart
-    numarası gönderilmeden önce maskelenir.</li>
-  <li><strong>Uygulama doğrulaması:</strong> Lala hesabıyla bulut kullanıldığında, isteğin gerçek Lala uygulamasından
-    geldiğini kanıtlamak için Google Play Integrity / Firebase App Check'ten bir doğrulama jetonu alınır. Bu jeton
-    cihaz ve uygulama bütünlüğünü bildirir; sohbet içeriği taşımaz.</li>
-  <li><strong>Bağlantının önceden hazırlanması:</strong> bulut açıkken dinleme başlayınca, ilk yanıt gecikmesin diye
-    bulut şirketine içeriksiz bir istek gider (Lala hesabında tek karakterlik sayım isteği, kendi anahtarında boş bir
-    istek). Söylediğin ya da yazdığın hiçbir şey bu istekle gitmez; en çok birkaç dakikada bir yapılır.</li>
+  <li><strong>Ne ASLA gitmez:</strong> uzun süreli bellek; bildirim, pano ve e-posta içeriği; konum (telefonunun konumundan bulunan yerin adı da); rehber; doğum günün ve yakınların; bağlam hafızası; PDF'lerin (öğretmen izniyle seçtiğin kaynaklar dışında), kartların ve sınav sonuçların. Buluta giden her metinde telefon numarası (Türkiye ve öteki ülkeler), e-posta adresi, IBAN (bütün ülkeler), T.C. kimlik numarası, ABD sosyal güvenlik numarası, kart numarası ve posta adresi kalıpları gönderilmeden önce telefonda maskelenir; bu, uygulamanın dilinden bağımsızdır.</li>
+  <li><strong>Uygulama doğrulaması:</strong> Lala hesabıyla bulut kullanıldığında, isteğin gerçek Lala uygulamasından geldiğini kanıtlamak için Google Play Integrity / Firebase App Check'ten bir doğrulama jetonu alınır. Bu jeton cihaz ve uygulama bütünlüğünü bildirir; sohbet içeriği taşımaz.</li>
+  <li><strong>Bağlantının önceden hazırlanması:</strong> bulut açıkken dinleme başlayınca, ilk yanıt gecikmesin diye bulut şirketine içeriksiz bir istek gider (Lala hesabında tek karakterlik sayım isteği, kendi anahtarında boş bir istek). Söylediğin ya da yazdığın hiçbir şey bu istekle gitmez; en çok birkaç dakikada bir yapılır.</li>
   <li>Her Lala yanıtının altında nerede üretildiği yazar: "Cihazda" ya da "Bulutta".</li>
-  <li><strong>Yanıtı bildir:</strong> yapay zekânın (telefondaki modelin ya da bulutun) yazdığı bir yanıtı saldırgan,
-    uygunsuz, zararlı ya da yanlış bulursan balona uzun basarak ya da yanıtın altındaki "Cihazda / Bulutta" yazısına
-    dokunarak "Yanıtı bildir"i seçebilirsin. Nedenini seçip "Gönder"e basınca bildirim uygulamanın içinden Lala'nın
-    geliştiricisine gider (Google Firebase'deki Lala projesine, Firestore). Bildirimde yalnız o yanıtın metni (numara,
-    e-posta ve kimlik bilgileri maskeli), seçtiğin neden, yanıtı kimin yazdığı ve uygulamanın sürümü olur; adın, hesabın
-    ve cihaz kimliğin olmaz. Yalnız sen gönderince gider. Sorun, sohbet geçmişin ve belleğin bildirime girmez. İnternet
-    yoksa ya da gönderilemezse bunu söyler; istersen "E-postayla gönder" e-posta uygulamanı bu sayfadaki adrese hazır bir
-    e-postayla açar. Bildirimler incelendikten sonra silinir. Öğren'deki ders odasında da öğretmenin yanıtının, yazılan
-    kart, sınav ve kılavuzun ve konuşma pratiği bitince Lala'nın sözlerinin altında "Yanıtı bildir" düğmesi vardır;
-    bildirime yalnız o içerik girer, kaynakların metni girmez.</li>
+  <li><strong>Yanıtı bildir:</strong> yapay zekânın (telefondaki modelin ya da bulutun) yazdığı bir yanıtı saldırgan, uygunsuz, zararlı ya da yanlış bulursan balona uzun basarak ya da yanıtın altındaki "Cihazda / Bulutta" yazısına dokunarak "Yanıtı bildir"i seçebilirsin. Nedenini seçip "Gönder"e basınca bildirim uygulamanın içinden Lala'nın geliştiricisine gider (Google Firebase'deki Lala projesine, Firestore). Bildirimde yalnız o yanıtın metni (numara, e-posta ve kimlik bilgileri maskeli), seçtiğin neden, yanıtı kimin yazdığı ve uygulamanın sürümü olur; adın, hesabın ve cihaz kimliğin olmaz. Yalnız sen gönderince gider. Sorun, sohbet geçmişin ve belleğin bildirime girmez. İnternet yoksa ya da gönderilemezse bunu söyler; istersen "E-postayla gönder" e-posta uygulamanı bu sayfadaki adrese hazır bir e-postayla açar. Bildirimler incelendikten sonra silinir. Öğren'deki ders odasında da öğretmenin yanıtının, yazılan kart, sınav ve kılavuzun ve konuşma pratiği bitince Lala'nın sözlerinin altında "Yanıtı bildir" düğmesi vardır; bildirime yalnız o içerik girer, kaynakların metni girmez.</li>
 </ul>
 
 <h2>5. Telefondan çıkan diğer veriler</h2>
+
 <div class="table-wrap">
 <table>
   <thead><tr><th>Ne zaman</th><th>Ne gider</th><th>Kime</th></tr></thead>
   <tbody>
-    <tr><td>İnternet varken sesli konuştuğunda ("Yüksek doğruluklu tanıma" açıksa; varsayılan açık)</td><td>Sesin (rehberin verilmez)</td><td>Telefonun ses tanıma servisi (çoğu telefonda Google)</td></tr>
+    <tr><td>İnternet varken sesli konuştuğunda (her zaman; "Hey Lala"dan hemen sonraki söz hariç)</td><td>Sesin (rehberin verilmez)</td><td>Telefonun ses tanıma servisi (çoğu telefonda Google)</td></tr>
     <tr><td>Hava durumu ya da gün özeti istediğinde (rutinle çalışan dahil) ve Bugün sekmesini açtığında (en çok 15 dakikada bir, sormadan)</td><td>Yaklaşık 1 km'ye yuvarlanmış konum</td><td>MET Norway</td></tr>
-    <tr><td>Döviz ya da haber sorduğunda, Bugün sekmesindeki haber başlıkları</td><td>Yalnız istek (kişisel veri yok)</td><td>T.C. Merkez Bankası; Anadolu Ajansı, BBC Türkçe, NTV RSS yayınları</td></tr>
+    <tr><td>Döviz ya da haber sorduğunda, Bugün sekmesindeki haber başlıkları</td><td>Yalnız istek (kişisel veri yok)</td><td>T.C. Merkez Bankası; Anadolu Ajansı, BBC Türkçe RSS yayınları. Uygulama dili İngilizceyken: BBC News (World) ve Al Jazeera English RSS yayınları; Türkiye dışında döviz için Avrupa Merkez Bankası (ECB) günlük referans kurları (bölge, telefonun bölge ayarından okunur; konum okunmaz)</td></tr>
+    <tr><td>Bulut yanıt veremezken "İnternette ara"ya dokunduğunda ya da "evet, arat" dediğinde; açıkça "internette ara" dediğinde</td><td>Arama sözü</td><td>Google, telefonundaki tarayıcı üzerinden (Lala sonuçları okumaz)</td></tr>
     <tr><td>Adres aradığında, yer kaydettiğinde</td><td>Adres metni</td><td>Telefonun adres servisi (çoğu telefonda Google)</td></tr>
     <tr><td>"Ne zaman çıkmalıyım" dediğinde, etkinliğin yeri kayıtlı yerlerinde yoksa</td><td>Takvimdeki etkinliğin yer metni</td><td>Telefonun adres servisi (çoğu telefonda Google)</td></tr>
     <tr><td>Yol tarifi, yer etiketi</td><td>Hedef ya da etiket</td><td>Seçtiğin harita uygulaması</td></tr>
     <tr><td>Arama, SMS, WhatsApp mesajı</td><td>Senin söylediğin kişi ve mesaj</td><td>İlgili uygulama (mesajı o uygulama gönderir; gönder düğmesine erişilebilirlik izniyle Lala basar). Telefon kilitliyken sesin doğrulandıysa SMS telefonun SMS servisiyle doğrudan, WhatsApp mesajı bildirimdeki yanıtla gider</td></tr>
     <tr><td>"YouTube'da … aç"</td><td>Arama sözü</td><td>YouTube</td></tr>
     <tr><td>Öğren'de "NotebookLM'de aç" (onayınla)</td><td>PDF dosyasının tamamı</td><td>Google'ın NotebookLM uygulaması (Lala NotebookLM'e bağlanmaz; dosyayı paylaş menüsü gibi ona verir)</td></tr>
-    <tr><td>Google hesabını bağladıysan</td><td>Gmail okuma ve taslak, Görevler istekleri</td><td>Google (e-posta içeriği telefonda işlenir, buluttaki modele gitmez; Lala jeton saklamaz)</td></tr>
-    <tr><td>Google Home'u bağladıysan</td><td>Aç, kapat, parlaklık, sıcaklık komutları</td><td>Google</td></tr>
-    <tr><td>Bağlayıcı çalıştırdığında (her seferinde onayınla)</td><td>Senin tanımladığın istek ve söylediğin alan
-      değeri (ör. Notion'a eklenecek görev); SSH'ta kaydettiğin komut. Yanıt ve komut çıktısı telefonda kalır, buluttaki
-      modele gitmez</td><td>Senin girdiğin HTTPS adresi (Home Assistant dahil; Lala şifresiz http'ye bağlanmaz);
-      SSH'ta senin sunucun (şifreli bağlantı)</td></tr>
+    <tr><td>Bağlayıcı çalıştırdığında (her seferinde onayınla)</td><td>Senin tanımladığın istek ve söylediğin alan değeri (ör. Notion'a eklenecek görev); SSH'ta kaydettiğin komut. Yanıt ve komut çıktısı telefonda kalır, buluttaki modele gitmez</td><td>Senin girdiğin HTTPS adresi (Home Assistant dahil; Lala şifresiz http'ye bağlanmaz); SSH'ta senin sunucun (şifreli bağlantı)</td></tr>
+    <tr><td>Home Assistant'a tek dokunuşla bağlandığında</td><td>Girişi tarayıcıda kendi Home Assistant sunucuna yaparsın; sunucun, Lala'yı tanımak için bu sitedeki tanıtım sayfasını (<code>ha-client.html</code>) okur. Alınan erişim anahtarı telefonda şifreli durur</td><td>Senin Home Assistant sunucun</td></tr>
     <tr><td>Çeviri, görselden yazı ve karekod okuma</td><td>Metin ve görsel gitmez; kitaplığın kullanım ve başarım ölçümleri gider</td><td>Google (ML Kit)</td></tr>
-    <tr><td>Lala'yı kullandıkça (her cihazda açık; uygulamada kapatma ayarı yoktur)</td><td>Çökme raporu ve kişisel veri içermeyen anonim kullanım olayları; söylediğin ya da yazdığın içerik, adın ve konumun gitmez</td><td>Google (Firebase Analytics ve Crashlytics)</td></tr>
+    <tr><td>Lala'yı kullandıkça (her cihazda açık; uygulamada kapatma ayarı yoktur)</td><td>Çökme raporu ve kişisel veri içermeyen anonim kullanım olayları (komut türü, başarı, gecikme, cihaz modeli ve uygulama sürümü); söylediğin ya da yazdığın içerik, adın ve konumun gitmez</td><td>Google (Firebase Analytics ve Crashlytics)</td></tr>
     <tr><td>Bir yapay zekâ yanıtını bildirdiğinde</td><td>O yanıtın maskeli metni, seçtiğin neden, yanıtı kimin yazdığı ve uygulamanın sürümü</td><td>Lala'nın geliştiricisi, Google Firebase (Firestore) üzerinden; App Check jetonuyla</td></tr>
-    <tr><td>Bildirimi e-postayla göndermeyi seçtiğinde</td><td>Aynısı ve e-postaya senin eklediğin</td><td>Lala'nın geliştiricisi (yusufplt0109@gmail.com), senin e-posta uygulaman ve hesabın üzerinden</td></tr>
+    <tr><td>Bildirimi e-postayla göndermeyi seçtiğinde</td><td>Aynısı ve e-postaya senin eklediğin</td><td>Lala'nın geliştiricisi (<a href="mailto:yusufplt0109@gmail.com">yusufplt0109@gmail.com</a>), senin e-posta uygulaman ve hesabın üzerinden</td></tr>
   </tbody>
 </table>
 </div>
-<p>Fotoğraflar, fotoğraftan okunan yazı ve "bu fotoğrafta ne var" dediğinde telefondaki modelin yaptığı anlatım yalnız
-telefonunda işlenir. Yol süresi tahmini telefonda hesaplanır; konumun bunun için hiçbir servise gitmez.</p>
+
+<p>Bu sürümde Lala Google hesabına bağlanmaz: Gmail'e ve Google Görevler'e erişmez. Yapılacaklar listen ve takvimin telefonunda kalır (takvim telefonun takvim uygulamasından okunur).</p>
+
+<p>Fotoğraflar, fotoğraftan okunan yazı ve "bu fotoğrafta ne var" dediğinde telefondaki modelin yaptığı anlatım yalnız telefonunda işlenir. Yol süresi tahmini telefonda hesaplanır; konumun bunun için hiçbir servise gitmez.</p>
 
 <h2>6. İzinler</h2>
+
 <p>Lala her izni yalnız ilgili işi istediğinde ister; vermediğin izin yalnız o işi kapatır.</p>
+
 <ul>
-  <li><strong>Mikrofon:</strong> sesli komut, "Hey Lala", canlı konuşma.</li>
-  <li><strong>Rehber, telefon, SMS:</strong> söylediğin kişiyi bulma, arama başlatma, gelen aramayı yönetme, mesaj
-    taslağı. SMS gönderme izni yalnız Lala varsayılan asistanınken, kilitliyken sesle mesaj için istenir.</li>
+  <li><strong>Mikrofon:</strong> sesli komut, "Hey Lala", canlı konuşma, çevirmen.</li>
+  <li><strong>Rehber, telefon, SMS:</strong> söylediğin kişiyi bulma, arama başlatma, gelen aramayı yönetme, mesaj taslağı. SMS gönderme izni yalnız Lala varsayılan asistanınken, kilitliyken sesle mesaj için istenir.</li>
   <li><strong>Takvim:</strong> etkinlik okuma ve ekleme, toplantı önerileri, gün özeti.</li>
-  <li><strong>Konum:</strong> hava durumu, konumlu hatırlatıcı ve rutin, "burayı kaydet", çıkış saati. Arka planda
-    konum yalnız konumlu hatırlatıcı ve rutin kurduysan, coğrafi çit için kullanılır.</li>
-  <li><strong>Bildirimler ve alarmlar:</strong> hatırlatıcı, alarm ve sessiz öneriler.</li>
-  <li><strong>Bildirim erişimi (isteğe bağlı):</strong> bildirimleri sesli okuma, bildirime yanıt ve WhatsApp gibi
-    internet aramalarını sesle cevaplama / reddetme (arama bildirimindeki düğmeyle). İçerik telefonda kalır.</li>
-  <li><strong>Erişilebilirlik hizmeti (isteğe bağlı):</strong> ekrandaki yazıyı sorduğunda okuma; senin komutunla
-    başka uygulamada düğmeye ya da satıra basma: WhatsApp'ta ve telefonun mesaj uygulamasında Gönder, WhatsApp'ta sohbete
-    ya da adını söylediğin gruba girme, Saat uygulamasında söylediğin alarm, Ayarlar'da söylediğin anahtar (Wi-Fi,
-    Bluetooth, konum, NFC, uçuş modu, mobil veri, erişim noktası, güç tasarrufu), aramayı hoparlöre almak istediğinde
-    telefonun ya da WhatsApp'ın arama ekranındaki Hoparlör, Google Haritalar'da yer etiketi ve Kaydedilenler, sesle ekran
-    denetimini açtıysan adını söylediğin düğme ve arama sonucu; "ekranı kilitle" dediğinde ekranı kilitleme; söylediğin
-    alana söylediğin yazıyı yazma ("arama kutusuna kahve yaz"; parola ve kod alanlarına asla). Lala yalnız senin
-    söylediğin adımı yapar, kendi başına adım seçmez; yapay zekâ modeli bu işlerden birini dolaylı bir sözünden
-    çıkarırsa önce sana sorar. Yazı vermeyen ekranlarda (oyun,
-    harita) yalnız sen istediğinde ekran görüntüsü alınır; görüntüdeki yazı telefonda okunur, görüntü kaydedilmez ve
-    hiçbir yere gönderilmez. Ekran içeriği telefonda kalır; yalnız yukarıdaki ekran sorusu iznini verdiysen ve
-    telefonda model yokken kısa özeti buluta gider.</li>
-  <li><strong>Kamera (isteğe bağlı):</strong> yalnız "Canlı kamera"yı açarsan. Görüntü telefondaki modelle işlenir ve
-    kaydedilmez; tek istisna canlı konuşma iznini verdiysen (Lala hesabı ya da Gemini anahtarıyla) buluttaki canlı
-    kameradır: kamera açıkken saniyede bir kare Google'a gider (3. bölüm).</li>
-  <li><strong>Kullanım erişimi (isteğe bağlı):</strong> yalnız Bağlam hafızasında "Uygulama kullanımı"nı açarsan;
-    ekran süresi için uygulama adı ve süre okunur, telefonda kalır.</li>
-  <li><strong>Health Connect, adım ve uyku okuma (isteğe bağlı):</strong> yalnız Bağlam hafızasında "Adım ve uyku"yu
-    açarsan; Samsung Health gibi uygulamaların Health Connect'e yazdığı adım ve uyku okunur, telefonda kalır.</li>
+  <li><strong>Konum:</strong> hava durumu, konumlu hatırlatıcı ve rutin, "burayı kaydet", konum paylaşımı, çıkış saati. Lala arka planda konum izni istemez; konumlu hatırlatıcı ve rutin Lala'yı kullanırken tetiklenir.</li>
+  <li><strong>Bildirimler ve alarmlar:</strong> hatırlatıcı, alarm, zamanlayıcı ve sessiz öneriler.</li>
+  <li><strong>Bildirim erişimi (isteğe bağlı):</strong> bildirimleri sesli okuma, bildirime yanıt ve WhatsApp gibi internet aramalarını sesle cevaplama / reddetme (arama bildirimindeki düğmeyle). İçerik telefonda kalır.</li>
+  <li><strong>Erişilebilirlik hizmeti (isteğe bağlı):</strong> ekrandaki yazıyı sorduğunda okuma; senin komutunla başka uygulamada düğmeye ya da satıra basma: WhatsApp'ta ve telefonun mesaj uygulamasında Gönder, WhatsApp'ta sohbete ya da adını söylediğin gruba girme, Saat uygulamasında söylediğin alarm, Ayarlar'da söylediğin anahtar (Wi-Fi, Bluetooth, konum, NFC, uçuş modu, mobil veri, erişim noktası, güç tasarrufu), aramayı hoparlöre almak istediğinde telefonun ya da WhatsApp'ın arama ekranındaki Hoparlör, Google Haritalar'da yer etiketi ve Kaydedilenler, sesle ekran denetimini açtıysan adını söylediğin düğme ve arama sonucu; "ekranı kilitle" dediğinde ekranı kilitleme; söylediğin alana söylediğin yazıyı yazma ("arama kutusuna kahve yaz"; parola ve kod alanlarına asla). Lala yalnız senin söylediğin adımı yapar, kendi başına adım seçmez; yapay zekâ modeli bu işlerden birini dolaylı bir sözünden çıkarırsa önce sana sorar. Yazı vermeyen ekranlarda (oyun, harita) yalnız sen istediğinde ekran görüntüsü alınır; görüntüdeki yazı telefonda okunur, görüntü kaydedilmez ve hiçbir yere gönderilmez. Ekran içeriği telefonda kalır; yalnız yukarıdaki ekran sorusu iznini verdiysen ve telefonda model yokken kısa özeti buluta gider.</li>
+  <li><strong>Kamera (isteğe bağlı):</strong> yalnız "Canlı kamera"yı açarsan. Görüntü telefondaki modelle işlenir ve kaydedilmez; tek istisna canlı konuşma iznini verdiysen (Lala hesabı ya da Gemini anahtarıyla) buluttaki canlı kameradır: kamera açıkken saniyede bir kare Google'a gider (3. bölüm).</li>
+  <li><strong>Kullanım erişimi (isteğe bağlı):</strong> bu erişimi verdiysen Bağlam hafızasındaki "Uygulama kullanımı" kendiliğinden açılır (oradan kapatabilirsin); ekran süresi için uygulama adı ve süre okunur, telefonda kalır.</li>
+  <li><strong>Health Connect, adım ve uyku okuma (isteğe bağlı):</strong> Health Connect'te okuma iznini verdiysen Bağlam hafızasındaki "Adım ve uyku" kendiliğinden açılır (oradan kapatabilirsin); Samsung Health gibi uygulamaların Health Connect'e yazdığı adım ve uyku okunur, telefonda kalır.</li>
 </ul>
 
 <h2>7. Saklama ve silme</h2>
+
 <ul>
-  <li>Sohbetin metni oturum bitip özeti çıkınca silinir (satırı gizlilik panelindeki sayı için bir gün kalır), hassas
-    turlar 10 dakika, eylem kaydı 30 gün, yol tarifi geçmişi ve bağlam hafızası 90 gün
-    saklanır. Bağlam hafızasının her kaynağı kendi sayfasında ayrıca silinir.</li>
-  <li>Hakkındaki bir bilgiyi ya da notu Ayarlar › Kişisel bilgiler'den silebilirsin.</li>
-  <li><strong>Ayarlar › Gizlilik ve veriler › Tüm verileri sil</strong> telefondaki bütün Lala verisini siler ve bulut
-    iznini geri alır.</li>
+  <li>Sohbetin metni oturum bitip özeti çıkınca silinir (satırı gizlilik panelindeki sayı için bir gün kalır), hassas turlar 10 dakika, eylem kaydı 30 gün, yol tarifi geçmişi ve bağlam hafızası 90 gün saklanır. Bağlam hafızasının her kaynağı kendi sayfasında ayrıca silinir.</li>
+  <li>Hakkındaki bir bilgiyi, notu ya da kayıtlı bir yeri Ayarlar › Kişisel bilgiler'den silebilirsin.</li>
+  <li><strong>Ayarlar › Gizlilik ve veriler › Tüm verileri sil</strong> telefondaki bütün Lala verisini siler ve bulut iznini geri alır. Yalnız bağlam hafızasında elle kapattığın kaynakların listesi kalır; böylece silmeden sonra o kaynaklar kendiliğinden yeniden açılmaz.</li>
   <li>Uygulamayı kaldırmak telefondaki bütün veriyi siler. Şifreli veritabanı bulut yedeğine alınmaz.</li>
-  <li>Bulut şirketlerine ve Google'a gönderilmiş veriler o şirketlerin saklama koşullarına tabidir; Lala bunları
-    silemez.</li>
+  <li>Bulut şirketlerine ve Google'a gönderilmiş veriler o şirketlerin saklama koşullarına tabidir; Lala bunları silemez.</li>
 </ul>
 
 <h2>8. Yaş sınırı</h2>
-<p>Lala 18 yaş ve üzeri kullanıcılar içindir. 18 yaşından küçüklere yönelik değildir ve bilerek onlardan veri toplamaz.
-18 yaşından küçük birinin Lala üzerinden buluta veri gönderdiğini düşünüyorsan iletişim adresine yaz.</p>
+
+<p>Lala 18 yaş ve üzeri kullanıcılar içindir. 18 yaşından küçüklere yönelik değildir ve bilerek onlardan veri toplamaz. 18 yaşından küçük birinin Lala üzerinden buluta veri gönderdiğini düşünüyorsan iletişim adresine yaz.</p>
 
 <h2>9. Hakların</h2>
-<p>KVKK'nın 11. maddesi (ve geçerli olduğu yerde AB GDPR) kapsamında verilerin hakkında bilgi isteme, düzeltme ve silme haklarına sahipsin. Lala'nın
-verileri telefonunda durduğu için çoğunu uygulamanın içinden kendin görebilir ve silebilirsin; diğer taleplerin için
-yukarıdaki iletişim adresine yaz.</p>
+
+<p>KVKK'nın 11. maddesi (ve geçerli olduğu yerde AB GDPR) kapsamında verilerin hakkında bilgi isteme, düzeltme ve silme haklarına sahipsin. Lala'nın verileri telefonunda durduğu için çoğunu uygulamanın içinden kendin görebilir ve silebilirsin; diğer taleplerin için yukarıdaki iletişim adresine yaz.</p>
 
 <h2>10. Değişiklikler</h2>
-<p>Bu politika değişirse sayfadaki tarih güncellenir. Buluta giden veriyi genişleten bir değişiklikte uygulama rızanı
-yeniden ister.</p>
+
+<p>Bu politika değişirse sayfadaki tarih güncellenir. Buluta giden veriyi genişleten bir değişiklikte uygulama rızanı yeniden ister.</p>
 </article>
 
 <hr>
@@ -261,228 +189,141 @@ yeniden ister.</p>
 <!-- ───────────────────────────── ENGLISH ───────────────────────────── -->
 <article id="en" lang="en">
 <h1>Lala Privacy Policy</h1>
-<p class="meta"><strong>Last updated:</strong> 10 November 2026</p>
-<p class="meta"><strong>Data controller:</strong> PolatTech (developer of the Lala Android app), Türkiye</p>
+
+<p class="meta"><strong>Last updated:</strong> 21 November 2026</p>
+
+<p class="meta"><strong>Data controller:</strong> PolatTech (developer of the Lala Android app), Türkiye.</p>
+
 <p class="meta"><strong>Contact:</strong> <a href="mailto:yusufplt0109@gmail.com">yusufplt0109@gmail.com</a></p>
+
 <p class="meta">This is a translation. If the two versions differ, the Turkish version prevails.</p>
 
 <h2>1. In short</h2>
+
 <div class="summary">
-<p>Lala is a Turkish-language personal assistant that runs on your Android phone. Its core principle: <strong>your data
-stays on your phone; chat goes to the cloud only with your explicit consent.</strong> The one default exception is voice
-input: when you are online, your voice goes to your phone's speech recognition service for conversion to text; you can
-turn this off in Settings (section 3). We operate no servers: your conversations, notes and reminders are never sent to us. Lala has no accounts; it does not ask for
-registration, an email address or a password. Below you can read what data is stored where, when it leaves your phone
-and how to delete it.</p>
+<p>Lala is a Turkish and English personal assistant that runs on your Android phone. Its core principle: <strong>your data stays on your phone; chat goes to the cloud only with your explicit consent.</strong> The one default exception is voice input: when you are online, your voice goes to your phone's speech recognition service for conversion to text; when you are offline it is converted on the phone (section 3). We operate no servers: your conversations, notes and reminders are never sent to us. Lala has no accounts; it does not ask for registration, an email address or a password. Below you can read what data is stored where, when it leaves your phone and how to delete it.</p>
 </div>
 
 <h2>2. Data that stays on your phone</h2>
-<p>The following is stored only on your phone, in an encrypted database (SQLCipher; its key is protected by the
-Android Keystore):</p>
+
+<p>The following is stored only on your phone, in an encrypted database (SQLCipher; its key is protected by the Android Keystore):</p>
+
 <ul>
-  <li>Conversation summaries, your "About me" details (name, city, birthday, people close to you) and notes you asked
-    Lala to remember. Past chats are not kept: when a conversation ends, its text is deleted once its summary is
-    made.</li>
+  <li>Conversation summaries, your "About me" details (name, city, birthday, people close to you) and notes you asked Lala to remember. Past chats are not kept: when a conversation ends, its text is deleted once its summary is made.</li>
   <li>Reminders, alarms, routines, shopping list, habits, flashcards and study timers.</li>
   <li>Saved places (label, address, coordinates) and the history of directions Lala started (90 days).</li>
-  <li>A log of actions Lala performed on your behalf (30 days): Settings › Privacy and data › Action history.</li>
-  <li>Connector (Home Assistant, Notion, web service, SSH server) addresses, request and command templates, trigger
-    phrases and the SSH server fingerprint pinned on first connection. Access keys, extra headers and this phone's SSH
-    key are kept separately in encrypted preferences; the private half of the SSH key never leaves the phone.</li>
-  <li>Context memory (each source is switched on separately, all off by default; 90 days): places seen while you use
-    Lala (the centre of a roughly 200-metre area; location is never read in the background), which apps you use and
-    for how long each day (app name and duration; no content), daily steps and sleep times from Health Connect, the
-    number of notifications per hour (no app names, no content), and the routine Lala works out from these on the
-    phone (frequent places, working hours, average sleep, steps and screen time).</li>
+  <li>A log of actions Lala performed on your behalf (30 days). Settings › Privacy and data shows only the number of confirmed actions in the last 24 hours.</li>
+  <li>Connector (Home Assistant, Notion, web service, SSH server) addresses, request and command templates, trigger phrases and the SSH server fingerprint pinned on first connection. Access keys, extra headers and this phone's SSH key are kept separately in encrypted preferences; the private half of the SSH key never leaves the phone.</li>
+  <li>Context memory (each source can be switched off separately; a source whose permission you have already granted switches on by itself, without asking for any new permission; a source you switched off is never switched back on by itself; 90 days): places seen while you use Lala (the centre of a roughly 200-metre area; location is never read in the background), which apps you use and for how long each day (app name and duration; no content), daily steps and sleep times from Health Connect, the number of notifications per hour (no app names, no content), and the routine Lala works out from these on the phone (frequent places, working hours, average sleep, steps and screen time).</li>
 </ul>
-<p>Context memory is never sent to any server, cloud AI or analytics service. If you turn on the morning summary (off
-by default; asked once the first time you connect headphones), between 08:00 and 11:00 Lala reads your next calendar
-event, the travel time to allow and your sleep aloud, through the headphones only, when you put them on; travel time is
-a straight-line estimate from your saved "Home", without traffic data.</p>
-<p><strong>Health Connect data:</strong> Lala only READS step counts and the start and end of sleep sessions from
-Health Connect; it never writes to Health Connect. This data is used only to show it to you in the morning summary and
-on the Context memory page, is kept encrypted on the phone for 90 days, and is never shared, sold, sent to the cloud,
-or used for advertising, credit, insurance or employment decisions. You can delete it in Settings › Privacy and data ›
-Context memory and revoke access in Health Connect. Lala reads it only while the app is open and does not request
-background access.</p>
-<p>Replies containing notification, screen, clipboard or email content are kept for at most 10 minutes and then
-deleted. Lala keeps no copy of your notes: a note is handed to your phone's notes app.</p>
-<p>The AI model runs on your phone. If you choose to download the model, the file comes from Hugging Face, which sees
-your IP address during the download.</p>
+
+<p>Context memory is never sent to any server, cloud AI or analytics service. If you turn on the morning summary (off by default; asked once the first time you connect headphones), between 08:00 and 11:00 Lala reads your next calendar event, the travel time to allow and your sleep aloud, through the headphones only, when you put them on; travel time is a straight-line estimate from your saved "Home", without traffic data.</p>
+
+<p><strong>Health Connect data:</strong> Lala only READS step counts and the start and end of sleep sessions from Health Connect; it never writes to Health Connect. This data is used only to show it to you in the morning summary and on the Context memory page, is kept encrypted on the phone for 90 days, and is never shared, sold, sent to the cloud, or used for advertising, credit, insurance or employment decisions. You can delete it in Settings › Privacy and data › Context memory and revoke access in Health Connect. Lala reads it only while the app is open and does not request background access.</p>
+
+<p>Replies containing notification, screen, clipboard or email content are kept for at most 10 minutes and then deleted. Lala keeps no copy of your notes: a note is handed to your phone's notes app.</p>
+
+<p>The AI model runs on your phone. If you choose to download the model, the file comes from Hugging Face, which sees your IP address during the download.</p>
 
 <h2>3. Microphone and voice</h2>
+
 <ul>
-  <li><strong>Voice commands and questions:</strong> what you say is converted to text; audio is not saved to a file.
-    When you are online, audio goes to your phone's speech recognition service for conversion (Google on most phones),
-    and Lala tells you so once; that service's terms apply. Your contact list is not given to this service; a name you
-    say goes with your voice. When you
-    are offline, or if you turn off "High-accuracy recognition" in Settings › Voice and wake word, on-device speech
-    recognition with the Turkish pack is used and audio does not leave the phone. If your phone has no on-device
-    recognition, audio still goes to the service. What you say right after "Hey Lala" is converted on the phone even
-    when you are online, so the start of the sentence isn't lost.</li>
-  <li><strong>"Hey Lala" (optional, off by default):</strong> if enabled, the microphone listens in the background
-    with a persistent notification. Wake-word detection runs entirely on the phone; no audio leaves the phone until
-    Lala wakes up.</li>
-  <li><strong>"Recognise my voice" (optional):</strong> a voiceprint (numbers derived from your voice) is computed on
-    the phone from what you say during enrolment; the recordings themselves are not kept. The voiceprint is stored in
-    an encrypted file, is excluded from backups and device transfer, and never leaves the phone. "Delete recording"
-    and "Delete all data" remove it.</li>
-  <li><strong>Calls and messages while locked (optional):</strong> if you download the speaker model (the file comes
-    from Hugging Face, which sees your IP address during the download) and your voice matches your enrolled voice
-    with at least 95% confidence, calls, SMS and WhatsApp messages are handled without unlocking the phone. Matching
-    runs entirely on the phone; audio does not leave it. This is not lock-screen security: someone imitating your
-    voice or playing a recording of it may also be accepted. You can turn it off in Settings › Voice and wake word ›
-    Calls and messages while locked.</li>
-  <li><strong>Live conversation (optional, separate consent, off by default):</strong> if enabled, your <strong>raw
-    voice</strong> is sent during voice chat to the company you chose (Google or OpenAI) and cannot be masked.
-    Commands ("set an alarm", "call Ahmet") are still carried out on the phone. Tasks that read personal content
-    (notifications, email, screen) are never given to the live session. If you also turn on the live camera during a
-    live conversation, one camera frame per second goes to the same company; frames are not saved by Lala and are not
-    written to chat memory.</li>
-  <li><strong>Translator (requires live conversation):</strong> face-to-face translation uses the live conversation;
-    on first use Lala asks once, separately, because the other person's voice is sent too. While the translator is
-    open, the microphone hears both people: <strong>your raw voice and the other person's raw voice</strong> go to the
-    company you chose (Google or OpenAI) for translation and cannot be masked. Please tell the other person before you
-    start; their half of the screen says so too. The only text sent is a translation instruction naming the two
-    languages; when the connection is renewed, the last 6 exchanges (what was said and its translation) are sent again,
-    masked. Your profile, name, city, memory and tools are not given. The conversation is not saved or written to chat
-    history or memory; closing the translator also deletes the on-screen transcript. When the screen turns off, the
-    microphone stops and does not reopen while the phone is locked. Only your last language, voice / text mode and your
-    acknowledgement are stored on the phone. The translator is not available with a Claude key.</li>
+  <li><strong>Voice commands and questions:</strong> what you say is converted to text; audio is not saved to a file. When you are online, audio goes to your phone's speech recognition service for conversion (Google on most phones), and Lala tells you so once; that service's terms apply. Your contact list is not given to this service; a name you say goes with your voice. There is no separate switch for this. Recognition uses the app's language (Turkish or US English). When you are offline, on-device speech recognition with that language's pack is used and audio does not leave the phone. If your phone has no on-device recognition, audio still goes to the service. What you say right after "Hey Lala" is converted on the phone even when you are online, so the start of the sentence isn't lost.</li>
+  <li><strong>Reading voice:</strong> nothing is sent anywhere to be read aloud (cloud replies included). In Turkish, Lala reads with a single synthetic voice that ships with the app and runs on your phone, offline too. In English, and when that voice cannot start (or a sentence contains a part in a foreign language), your phone's own text-to-speech engine is used and Lala picks only a voice that is installed on the phone and needs no internet; if the language has no such voice, Lala does not read aloud and the reply stays as text. One exception: if the engine does not list its voices, Lala cannot verify that the voice runs on the phone and uses the engine's default voice for that language. In live voice chat the chosen company's own female voice speaks (that voice is produced on the company's servers).</li>
+  <li><strong>"Hey Lala" (optional, off by default):</strong> if enabled, the microphone listens in the background with a persistent notification. Wake-word detection runs entirely on the phone; no audio leaves the phone until Lala wakes up.</li>
+  <li><strong>"Recognise my voice" (optional):</strong> a voiceprint (numbers derived from your voice) is computed on the phone from what you say during enrolment; the recordings themselves are not kept. The voiceprint is stored in an encrypted file, is excluded from backups and device transfer, and never leaves the phone. "Delete recording" and "Delete all data" remove it.</li>
+  <li><strong>Calls and messages while locked (optional):</strong> if you download the speaker model (the file comes from Hugging Face, which sees your IP address during the download) and your voice matches your enrolled voice with at least 95% confidence, calls, SMS and WhatsApp messages are handled without unlocking the phone. Matching runs entirely on the phone; audio does not leave it. This is not lock-screen security: someone imitating your voice or playing a recording of it may also be accepted. You can turn it off in Settings › Voice and wake word › Calls and messages while locked.</li>
+  <li><strong>Live conversation (optional, separate consent, off by default):</strong> if enabled, your <strong>raw voice</strong> is sent during voice chat to the company you chose (Google or OpenAI) and cannot be masked. Commands ("set an alarm", "call Ahmet") are still carried out on the phone. Tasks that read personal content (notifications, email, screen) are never given to the live session. If you also turn on the live camera during a live conversation, one camera frame per second goes to the same company; frames are not saved by Lala and are not written to chat memory. The company transcribes what you say in the app's language.</li>
+  <li><strong>If you use Lala in English:</strong> your English commands are translated into Turkish commands and carried out on the phone; nothing is sent for this. With the cloud on, the original sentence you typed or said goes to the cloud with the same masking; the data sent is the same as in Turkish.</li>
 </ul>
 
 <h2>4. Cloud (optional, off by default)</h2>
-<p>If you turn on the cloud from the consent screen, Lala answers chat, knowledge questions and current-events
-questions (answers with web search) in the cloud, even if a model is on your phone. Your commands and indirect requests
-("play something upbeat") are always interpreted on the phone. With the cloud off, the on-phone model does not chat or
-answer knowledge questions; it only carries out commands.</p>
+
+<p>If you turn on the cloud from the consent screen, Lala answers chat, knowledge questions and current-events questions (answers with web search) in the cloud, even if a model is on your phone. Your commands and indirect requests ("play something upbeat") are always interpreted on the phone. With the cloud off, the on-phone model does not chat or answer knowledge questions; it only carries out commands.</p>
+
 <ul>
-  <li><strong>Where it goes:</strong> with the Lala account, to Google (Gemini, via Firebase AI Logic). If you entered
-    your own API key, to that key's company: Google (Gemini), Anthropic (Claude) or OpenAI (ChatGPT). With your own
-    key, the terms between you and that company apply.</li>
-  <li><strong>What is sent:</strong> your message, the last few messages of that conversation, a short conversation
-    summary, and from "About me" only your name and city. For current-events questions, only the search query. If you
-    ask about the weather without naming a city, the place is found from your phone's location; that place name is not
-    sent to the cloud, and the cloud AI sees the weather without it.</li>
-  <li><strong>Screen questions (separate consent):</strong> if you ask something like "what's on my screen" while the
-    on-phone model isn't ready, Lala asks once whether a short summary of the on-screen text may be sent to the cloud.
-    If you agree, only that summary is sent (with button labels, clock and ad text removed); a screen mentioning
-    health, identity, banking or address information is never sent. Banking and wallet apps and password fields are
-    never read. You can turn this off in Settings › Cloud.</li>
-  <li><strong>What is NEVER sent:</strong> long-term memory; notification, clipboard and email content; location
-    (including the name of a place found from your phone's location);
-    contacts; your birthday and close relations; smart-home device names. Phone numbers, email addresses, IBANs,
-    national ID numbers and card numbers are masked before sending.</li>
-  <li><strong>App verification:</strong> when the cloud is used with the Lala account, a verification token is
-    obtained from Google Play Integrity / Firebase App Check to prove the request comes from the genuine Lala app. The
-    token reports device and app integrity; it carries no chat content.</li>
-  <li><strong>Connection warm-up:</strong> when the cloud is on and listening starts, a content-free request is sent to
-    the cloud company so the first reply is not delayed (a one-character token count with the Lala account, an empty
-    request with your own key). Nothing you say or type is sent with it; it happens at most every few minutes.</li>
+  <li><strong>Where it goes:</strong> with the Lala account, to Google (Gemini, via Firebase AI Logic). If you entered your own API key, to that key's company: Google (Gemini), Anthropic (Claude) or OpenAI (ChatGPT). With your own key, the terms between you and that company apply.</li>
+  <li><strong>What is sent:</strong> your message, the last few messages of that conversation, a short conversation summary, and from "About me" only your name and city. For current-events questions, only the search query. If you ask about the weather without naming a city, the place is found from your phone's location; that place name is not sent to the cloud, and the cloud AI sees the weather without it.</li>
+  <li><strong>Screen questions (separate consent):</strong> if you ask something like "what's on my screen" while the on-phone model isn't ready, Lala asks once whether a short summary of the on-screen text may be sent to the cloud. If you agree, only that summary is sent (with button labels, clock and ad text removed); a screen mentioning health, identity, banking, cards, passwords or address information is never sent. Banking and wallet apps and password fields are never read. You can turn this off in Settings › Cloud.</li>
+  <li><strong>Tutor and sources (separate consent):</strong> when you take a lesson with sources you chose in Learn, or ask for cards, a quiz or a study guide, Lala asks once whether the text of your sources may be sent to the cloud. If you agree, the full text of the sources you chose (for a very long source, the pages relevant to the question; numbers masked) and what you write in that lesson are sent; a page mentioning identity, banking, cards or passwords is never sent. With this consent on, the cloud writes the cards, quiz questions and study guide; with it off, the on-phone model writes cards and quizzes. Lessons are not written to chat history or long-term memory. You can turn this off in Settings › Cloud. Your PDFs are read and stored on the phone.</li>
+  <li><strong>Speaking practice:</strong> the "Speak" mode in Learn uses live conversation; both this consent and the live-conversation consent must be on. Your voice goes live to the company, and part of the masked text of your sources (at most 24,000 characters) is added to the session. The conversation is not saved or written to chat history.</li>
+  <li><strong>Fake call:</strong> if live-conversation consent is on, when you answer a fake call the caller talks live from the cloud. Your voice goes live to the company; the caller's name and the scenario you wrote are sent masked. No profile, history or tools are given; the conversation is not saved or written to chat history. Without live-conversation consent, the caller reads the scenario text aloud with the on-phone voice and nothing leaves the phone. The scenario is stored encrypted on the phone.</li>
+  <li><strong>Translator:</strong> face-to-face translation uses live conversation: live-conversation consent must be on, and on first use Lala asks once, separately, because the other person's voice is sent too. While the translator is open, the microphone hears both people: <strong>your raw voice and the other person's raw voice</strong> go to the company you chose (Google or OpenAI) for translation and cannot be masked. Please tell the other person before you start; their half of the screen says so too. The only text sent is a translation instruction naming the two languages; when the connection is renewed, the last 6 exchanges (what was said and its translation) are sent again, masked. Your profile, name, city, memory and tools are not given. The conversation is not saved or written to chat history or memory; closing the translator also deletes the on-screen transcript. When the screen turns off, the microphone stops and does not reopen while the phone is locked. Only your last language, voice / text mode and your acknowledgement are stored on the phone. The translator is not available with a Claude key.</li>
+  <li><strong>What is NEVER sent:</strong> long-term memory; notification, clipboard and email content; location (including the name of a place found from your phone's location); contacts; your birthday and close relations; context memory; your PDFs (other than the sources you chose with tutor consent), cards and quiz results. In every text sent to the cloud, phone numbers (Türkiye and other countries), email addresses, IBANs (all countries), Turkish national ID numbers, US Social Security numbers, card numbers and postal address patterns are masked on the phone before sending, whatever the app's language.</li>
+  <li><strong>App verification:</strong> when the cloud is used with the Lala account, a verification token is obtained from Google Play Integrity / Firebase App Check to prove the request comes from the genuine Lala app. The token reports device and app integrity; it carries no chat content.</li>
+  <li><strong>Connection warm-up:</strong> when the cloud is on and listening starts, a content-free request is sent to the cloud company so the first reply is not delayed (a one-character token count with the Lala account, an empty request with your own key). Nothing you say or type is sent with it; it happens at most every few minutes.</li>
   <li>Every Lala reply is labelled with where it was produced: "On device" or "In the cloud".</li>
-  <li><strong>Report a reply:</strong> if a reply written by the AI (the on-phone model or the cloud) is offensive,
-    inappropriate, harmful or wrong, long-press the bubble or tap the "On device / In the cloud" label under it and
-    choose "Report reply". Once you pick a reason and tap "Send", the report goes from inside the app to Lala's
-    developer (to Lala's project on Google Firebase, Firestore). It contains only that reply's text (numbers, email
-    addresses and ID details masked), the reason you chose, who wrote the reply and the app version; never your name,
-    account or device ID. It is sent only when you send it. Your question, chat history and memory are not included. If
-    there is no internet or sending fails, Lala tells you; "Send by email" then opens your email app with a ready-made
-    email to the address on this page. Reports are deleted once reviewed. In the lesson room under Learn, the tutor's
-    replies, the cards, quiz and study guide it writes, and Lala's lines in speaking practice (once the session ends)
-    also have a "Report reply" button; the report contains only that content, never the text of your sources.</li>
+  <li><strong>Report a reply:</strong> if a reply written by the AI (the on-phone model or the cloud) is offensive, inappropriate, harmful or wrong, long-press the bubble or tap the "On device / In the cloud" label under it and choose "Report reply". Once you pick a reason and tap "Send", the report goes from inside the app to Lala's developer (to Lala's project on Google Firebase, Firestore). It contains only that reply's text (numbers, email addresses and ID details masked), the reason you chose, who wrote the reply and the app version; never your name, account or device ID. It is sent only when you send it. Your question, chat history and memory are not included. If there is no internet or sending fails, Lala tells you; "Send by email" then opens your email app with a ready-made email to the address on this page. Reports are deleted once reviewed. In the lesson room under Learn, the tutor's replies, the cards, quiz and study guide it writes, and Lala's lines in speaking practice (once the session ends) also have a "Report reply" button; the report contains only that content, never the text of your sources.</li>
 </ul>
 
 <h2>5. Other data that leaves your phone</h2>
+
 <div class="table-wrap">
 <table>
   <thead><tr><th>When</th><th>What is sent</th><th>To whom</th></tr></thead>
   <tbody>
-    <tr><td>You speak while online (with "High-accuracy recognition" on; on by default)</td><td>Your voice (your contact list is not given)</td><td>Your phone's speech recognition service (Google on most phones)</td></tr>
+    <tr><td>You speak while online (always; except what you say right after "Hey Lala")</td><td>Your voice (your contact list is not given)</td><td>Your phone's speech recognition service (Google on most phones)</td></tr>
     <tr><td>You ask for the weather or a daily briefing (including from a routine), and when you open the Today tab (at most every 15 minutes, without asking)</td><td>Location rounded to about 1 km</td><td>MET Norway</td></tr>
-    <tr><td>You ask about exchange rates or news; news headlines on the Today tab</td><td>Only the request (no personal data)</td><td>Central Bank of the Republic of Türkiye; Anadolu Agency, BBC Türkçe, NTV RSS feeds</td></tr>
+    <tr><td>You ask about exchange rates or news; news headlines on the Today tab</td><td>Only the request (no personal data)</td><td>Central Bank of the Republic of Türkiye; Anadolu Agency, BBC Türkçe RSS feeds. When the app language is English: BBC News (World) and Al Jazeera English RSS feeds; for exchange rates outside Türkiye, the European Central Bank (ECB) daily reference rates (the region comes from your phone's region setting; location is not read)</td></tr>
+    <tr><td>The cloud cannot answer and you tap "Search the web" or say "yes, search"; you explicitly ask to search the web</td><td>The search phrase</td><td>Google, through your phone's browser (Lala does not read the results)</td></tr>
     <tr><td>You search for an address or save a place</td><td>Address text</td><td>Your phone's geocoding service (Google on most phones)</td></tr>
     <tr><td>"When should I leave", if the event's place isn't among your saved places</td><td>The event's location text from your calendar</td><td>Your phone's geocoding service (Google on most phones)</td></tr>
     <tr><td>Directions, place labels</td><td>Destination or label</td><td>The maps app you selected</td></tr>
     <tr><td>Calls, SMS, WhatsApp messages</td><td>The contact and message you dictated</td><td>The relevant app (that app sends the message; Lala presses the send button using the accessibility permission). When the phone is locked and your voice is verified, SMS is sent directly by the phone's SMS service and WhatsApp messages as a reply from the notification</td></tr>
     <tr><td>"Play … on YouTube"</td><td>The search phrase</td><td>YouTube</td></tr>
-    <tr><td>If you connected your Google account</td><td>Gmail reading and drafts, Tasks requests</td><td>Google (email content is processed on the phone and never sent to the cloud model; Lala stores no tokens)</td></tr>
-    <tr><td>If you connected Google Home</td><td>On, off, brightness, temperature commands</td><td>Google</td></tr>
-    <tr><td>You run a connector (with your confirmation every time)</td><td>The request you defined and the value you
-      said (e.g. the task to add to Notion); for SSH, the command you saved. The reply and command output stay on the
-      phone and are not sent to the cloud model</td><td>The HTTPS address you entered (Home Assistant included; Lala does not connect over
-      unencrypted http); for SSH, your server (encrypted connection)</td></tr>
+    <tr><td>"Open in NotebookLM" in Learn (with your confirmation)</td><td>The whole PDF file</td><td>Google's NotebookLM app (Lala does not connect to NotebookLM; it hands the file over like the share menu)</td></tr>
+    <tr><td>You run a connector (with your confirmation every time)</td><td>The request you defined and the value you said (e.g. the task to add to Notion); for SSH, the command you saved. The reply and command output stay on the phone and are not sent to the cloud model</td><td>The HTTPS address you entered (Home Assistant included; Lala does not connect over unencrypted http); for SSH, your server (encrypted connection)</td></tr>
+    <tr><td>You connect Home Assistant with one tap</td><td>You sign in to your own Home Assistant server in the browser; your server reads the client page on this site (<code>ha-client.html</code>) to identify Lala. The access key obtained is stored encrypted on the phone</td><td>Your Home Assistant server</td></tr>
     <tr><td>Translation, text and QR code recognition from images</td><td>No text or images are sent; the library's usage and performance metrics are</td><td>Google (ML Kit)</td></tr>
-    <tr><td>While you use Lala (on for every device; there is no in-app switch)</td><td>Crash reports and anonymous usage events without personal data; what you say or type, your name and your location are not sent</td><td>Google (Firebase Analytics and Crashlytics)</td></tr>
+    <tr><td>While you use Lala (on for every device; there is no in-app switch)</td><td>Crash reports and anonymous usage events without personal data (command type, success, latency, device model and app version); what you say or type, your name and your location are not sent</td><td>Google (Firebase Analytics and Crashlytics)</td></tr>
     <tr><td>You report an AI reply</td><td>That reply's masked text, the reason you chose, who wrote the reply and the app version</td><td>Lala's developer, through Google Firebase (Firestore), with an App Check token</td></tr>
-    <tr><td>You choose to send the report by email</td><td>The same, plus anything you add to the email</td><td>Lala's developer (yusufplt0109@gmail.com), through your own email app and account</td></tr>
+    <tr><td>You choose to send the report by email</td><td>The same, plus anything you add to the email</td><td>Lala's developer (<a href="mailto:yusufplt0109@gmail.com">yusufplt0109@gmail.com</a>), through your own email app and account</td></tr>
   </tbody>
 </table>
 </div>
-<p>Photos, text read from photos, and the description the on-phone model gives when you ask "what's in this photo"
-are processed only on your phone. Travel-time estimates are computed on the phone; your location is not sent to any
-service for them.</p>
+
+<p>In this version Lala does not connect to a Google account: it has no access to Gmail or Google Tasks. Your to-do list and calendar stay on your phone (the calendar is read from your phone's calendar app).</p>
+
+<p>Photos, text read from photos, and the description the on-phone model gives when you ask "what's in this photo" are processed only on your phone. Travel-time estimates are computed on the phone; your location is not sent to any service for them.</p>
 
 <h2>6. Permissions</h2>
+
 <p>Lala asks for each permission only when a related task needs it; a permission you deny only disables that task.</p>
+
 <ul>
-  <li><strong>Microphone:</strong> voice commands, "Hey Lala", live conversation.</li>
-  <li><strong>Contacts, phone, SMS:</strong> finding the person you name, placing calls, handling incoming calls,
-    message drafts. Permission to send SMS is requested only when Lala is your default assistant, for voice messages
-    while locked.</li>
+  <li><strong>Microphone:</strong> voice commands, "Hey Lala", live conversation, translator.</li>
+  <li><strong>Contacts, phone, SMS:</strong> finding the person you name, placing calls, handling incoming calls, message drafts. Permission to send SMS is requested only when Lala is your default assistant, for voice messages while locked.</li>
   <li><strong>Calendar:</strong> reading and adding events, meeting suggestions, daily summary.</li>
-  <li><strong>Location:</strong> weather, location-based reminders and routines, "save this place", departure time.
-    Background location is used only for geofences, and only if you set up a location-based reminder or routine.</li>
-  <li><strong>Notifications and alarms:</strong> reminders, alarms and quiet suggestions.</li>
-  <li><strong>Notification access (optional):</strong> reading notifications aloud, replying to notifications, and
-    answering / declining internet calls such as WhatsApp by voice (using the call notification's button). Content
-    stays on the phone.</li>
-  <li><strong>Accessibility service (optional):</strong> reading on-screen text when you ask; pressing a button or row
-    in another app on your command: Send in WhatsApp and in your phone's messaging app, opening a WhatsApp chat or a
-    group you name, the alarm you named in the Clock app, the setting you named in Settings (Wi-Fi, Bluetooth,
-    location, NFC, airplane mode, mobile data, hotspot, battery saver), Speaker on the phone or WhatsApp call screen
-    when you ask to put a call on speaker, place labels and Saved in Google Maps, and, if you turned on voice screen
-    control, the button you named and search results; locking the screen when you say "lock the screen"; typing the
-    text you said into the field you named ("type coffee in the search box"; never into password or code fields).
-    Lala only carries out the step you asked for and never picks steps on its own; if the AI model infers one of these
-    tasks from an indirect request, it asks you first. On screens that
-    expose no text (games, maps), a screenshot is taken only when you ask; its text is read on the phone, and the image
-    is not saved or sent anywhere. Screen content stays on the phone; only a short summary goes to the cloud, and only if you granted the
-    screen-question consent above and no on-phone model is available.</li>
-  <li><strong>Camera (optional):</strong> only if you open "Live camera". Images are processed by the on-phone model
-    and not saved; the only exception is the cloud live camera if you granted live-conversation consent (with the Lala
-    account or a Gemini key): while the camera is open, one frame per second goes to Google (section 3).</li>
-  <li><strong>Usage access (optional):</strong> only if you turn on "App usage" in Context memory; app names and
-    durations are read for screen time and stay on the phone.</li>
-  <li><strong>Health Connect, read steps and sleep (optional):</strong> only if you turn on "Steps and sleep" in Context
-    memory; steps and sleep written to Health Connect by apps such as Samsung Health are read and stay on the phone.</li>
+  <li><strong>Location:</strong> weather, location-based reminders and routines, "save this place", location sharing, departure time. Lala does not request background location; location-based reminders and routines trigger while you use Lala.</li>
+  <li><strong>Notifications and alarms:</strong> reminders, alarms, timers and quiet suggestions.</li>
+  <li><strong>Notification access (optional):</strong> reading notifications aloud, replying to notifications, and answering / declining internet calls such as WhatsApp by voice (using the call notification's button). Content stays on the phone.</li>
+  <li><strong>Accessibility service (optional):</strong> reading on-screen text when you ask; pressing a button or row in another app on your command: Send in WhatsApp and in your phone's messaging app, opening a WhatsApp chat or a group you name, the alarm you named in the Clock app, the setting you named in Settings (Wi-Fi, Bluetooth, location, NFC, airplane mode, mobile data, hotspot, battery saver), Speaker on the phone or WhatsApp call screen when you ask to put a call on speaker, place labels and Saved in Google Maps, and, if you turned on voice screen control, the button you named and search results; locking the screen when you say "lock the screen"; typing the text you said into the field you named ("type coffee in the search box"; never into password or code fields). Lala only carries out the step you asked for and never picks steps on its own; if the AI model infers one of these tasks from an indirect request, it asks you first. On screens that expose no text (games, maps), a screenshot is taken only when you ask; its text is read on the phone, and the image is not saved or sent anywhere. Screen content stays on the phone; only a short summary goes to the cloud, and only if you granted the screen-question consent above and no on-phone model is available.</li>
+  <li><strong>Camera (optional):</strong> only if you open "Live camera". Images are processed by the on-phone model and not saved; the only exception is the cloud live camera if you granted live-conversation consent (with the Lala account or a Gemini key): while the camera is open, one frame per second goes to Google (section 3).</li>
+  <li><strong>Usage access (optional):</strong> if you have granted this access, "App usage" in Context memory switches on by itself (you can switch it off there); app names and durations are read for screen time and stay on the phone.</li>
+  <li><strong>Health Connect, read steps and sleep (optional):</strong> if you have granted read access in Health Connect, "Steps and sleep" in Context memory switches on by itself (you can switch it off there); steps and sleep written to Health Connect by apps such as Samsung Health are read and stay on the phone.</li>
 </ul>
 
 <h2>7. Retention and deletion</h2>
+
 <ul>
-  <li>Chat text is deleted once the conversation ends and its summary is made (the row stays for one day for the count
-    in the privacy panel), sensitive turns are kept for 10 minutes, the action log for 30 days, and directions
-    history and context memory for 90 days. Each context memory source can also be deleted on its own page.</li>
-  <li>You can delete a detail or note about you in Settings › Personal info.</li>
-  <li><strong>Settings › Privacy and data › Delete all data</strong> deletes all Lala data on the phone and withdraws
-    cloud consent.</li>
+  <li>Chat text is deleted once the conversation ends and its summary is made (the row stays for one day for the count in the privacy panel), sensitive turns are kept for 10 minutes, the action log for 30 days, and directions history and context memory for 90 days. Each context memory source can also be deleted on its own page.</li>
+  <li>You can delete a detail, note or saved place about you in Settings › Personal info.</li>
+  <li><strong>Settings › Privacy and data › Delete all data</strong> deletes all Lala data on the phone and withdraws cloud consent. Only the list of context memory sources you switched off yourself is kept, so that those sources do not switch back on by themselves after the deletion.</li>
   <li>Uninstalling the app deletes all data on the phone. The encrypted database is excluded from cloud backups.</li>
   <li>Data already sent to cloud companies and Google is subject to their retention terms; Lala cannot delete it.</li>
 </ul>
 
 <h2>8. Age requirement</h2>
-<p>Lala is intended for users aged 18 and over. It is not directed at anyone under 18 and does not knowingly collect
-data from them. If you believe someone under 18 has sent data to the cloud through Lala, please contact us at the
-address above.</p>
+
+<p>Lala is intended for users aged 18 and over. It is not directed at anyone under 18 and does not knowingly collect data from them. If you believe someone under 18 has sent data to the cloud through Lala, please contact us at the address above.</p>
 
 <h2>9. Your rights</h2>
-<p>Under Article 11 of Türkiye's Personal Data Protection Law (KVKK) — and, where applicable, the EU GDPR — you have
-the right to request information about, correction of and deletion of your data. Because Lala's data lives on your
-phone, you can view and delete most of it yourself inside the app; for any other request, write to the contact
-address above.</p>
+
+<p>Under Article 11 of Türkiye's Personal Data Protection Law (KVKK) and, where applicable, the EU GDPR, you have the right to request information about, correction of and deletion of your data. Because Lala's data lives on your phone, you can view and delete most of it yourself inside the app; for any other request, write to the contact address above.</p>
 
 <h2>10. Changes</h2>
-<p>If this policy changes, the date on this page is updated. For any change that expands the data sent to the cloud,
-the app asks for your consent again.</p>
+
+<p>If this policy changes, the date on this page is updated. For any change that expands the data sent to the cloud, the app asks for your consent again.</p>
 </article>
 
 <footer>
