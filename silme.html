@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lala Veri Silme · Data Deletion</title>
-<meta name="description" content="Lala Android uygulamasında telefondaki ve sunucudaki verilerin nasıl silineceği. How to delete Lala data on your phone and on the server.">
+<meta name="description" content="Lala Android uygulamasında verilerin nasıl silineceği. How to delete Lala data.">
 <style>
   :root {
     --bg: #f7f7f9; --fg: #1b1c22; --muted: #5a5d6b; --line: #dcdde5; --accent: #5b48e0; --card: #ffffff;
@@ -46,111 +46,71 @@
 </nav>
 
 <!--
-  Kaynak: bu dosya (elle yazılır). Sunucuda ne silinir / ne kalır: functions/sozlesme/sozlesme.json › kayitSil ve
-  functions/src/kayit.js ile birebir; süreler functions/src/defter.js, abonelik.js; satın alma onayı ve fesih kaydının
-  3 yılı functions/src/onay.js, fesih.js (2026-11-29, mevzuat denetimi M4, M6, M17). 2026-12-02 kullanıcı kararları
-  (sözleşme sürüm 6): biten / yerine geçen abonelik, sipariş numarasıyla e-posta yolu (K40), bakiyeli paket süresiz (K41),
-  başvuru e-postası 30 gün (K43), Analytics 2 ay (K38; konsol ayarı kullanıcıda), "Tüm verilerimi sil"in koruduğu
-  kimlikler ve kod (G7, K39), Google Cloud silme süreci (KS-6). İkinci tur (R1): K45 (bu sürümde kullanım verisi yok;
-  2 ay yalnız açıldığı sürümde), silmede sıkıştırma, korunanlara koşul kabulü ve bugünkü hak sayacı. Bekçi: LegalInfoTest,
-  DeletionPageTest.
+  Kaynak: bu dosya (elle yazılır). Bulutsuz ve satışsız sürüm (vc21, -Plala.cloud=false; kullanıcı kararı 2026-12-04 / 05):
+  sunucu kaydı yok, "Sunucudaki kaydımı sil" yok. Önceki dahili test sürümünden kalan kayıtların süreleri
+  functions/src/defter.js, abonelik.js, onay.js, fesih.js ile birebir. Bulutlu sürümün silme sayfası
+  docs/bulutlu-taslak/silme.html. Bekçi: LegalInfoTest, DeletionPageTest.
 -->
 
 <!-- ───────────────────────────── TÜRKÇE ───────────────────────────── -->
 <article id="tr" lang="tr">
+<!-- LALA_KAPSAM: BULUTSUZ -->
 <h1>Lala verilerini silme</h1>
-<p class="meta"><strong>Son güncelleme:</strong> 2 Aralık 2026</p>
+<p class="meta"><strong>Son güncelleme:</strong> 5 Aralık 2026</p>
 
 <div class="summary">
-  <p>Lala'da hesap yoktur: ad, e-posta ya da parola istenmez. Verilerin çoğu yalnız telefonundadır ve uygulamanın içinden
-  silinir. Lala hesabıyla bulut kullandıysan ya da satın alma yaptıysan, Lala'nın sunucusunda adını, e-postanı ya da
-  telefon numaranı taşımayan, takma adlı (yalnız telefonundaki anahtarla ya da silme koduyla bulunan) süreli kayıtlar da
-  olur; onları da uygulamadan ya da e-postayla sildirebilirsin. Satın alma onayı ve fesih kayıtları yasal saklama
-  oldukları için silinmez, 3 yıl sonra kendiliğinden silinir (aşağıda).</p>
+  <p>Lala'da hesap yoktur: ad, e-posta ya da parola istenmez. Bu sürümde bulut, sunucu ve satın alma yoktur; Lala'nın
+  sunucusunda senin hakkında kayıt tutulmaz. Verilerin yalnız telefonundadır ve uygulamanın içinden silinir. Bize yalnız
+  kendi gönderdiğin e-postalar ulaşır; onlar da aşağıdaki sürelerde silinir.</p>
 </div>
 
 <h2 id="telefon">1. Telefondaki veriler</h2>
 <ul>
-  <li><strong>Ayarlar › Gizlilik ve veriler › Tüm Lala verilerini sil</strong> telefondaki bütün Lala verisini siler, bulut
-  iznini geri alır ve kendi API anahtarını siler; silinen kayıtlar veritabanı dosyasında kalmasın diye dosya yeniden
-  yazılır (sıkıştırılır). Bu sürüm kullanım verisi toplamaz; toplandığı bir sürümde silme o izni de geri alır ve
-  telefondaki Analytics kimliğini sıfırlar. Kalanlar: satın aldıklarının kaydı (hakkını kaybetmemen için), görünüm
-  tercihlerin, saklama süresi seçimin, bağlam hafızasında elle kapattığın kaynakların listesi, Kullanım Koşulları'nı kabul
-  kaydın, bugünkü bulut hakkı sayacın (silmeyle hak yeniden açılmasın diye) ve sunucudaki kaydını sonra da silebilmen
-  için “Yanıtı bildir” kimliklerin ile silme kodun. Sunucudaki kayıt bununla silinmez: aşağıdaki 2. bölümden ayrıca silersin.</li>
+  <li><strong>Ayarlar › Gizlilik ve veriler › Tüm Lala verilerini sil</strong> telefondaki bütün Lala verisini siler ve
+  Google ML Kit bilgi kartındaki seçimini sıfırlar; silinen kayıtlar veritabanı dosyasında kalmasın diye dosya yeniden
+  yazılır (sıkıştırılır). Kalanlar: görünüm tercihlerin, saklama süresi seçimin, bağlam hafızasında elle kapattığın
+  kaynakların listesi ve Kullanım Koşulları'nı kabul kaydın. Önceki bir dahili test sürümünden kalmışsa satın alma kaydı,
+  “Yanıtı bildir” kimliklerin ve silme kodun da telefonda kalır (aşağıda 2. bölüm).</li>
   <li>Tek tek silmek için: Ayarlar › Kişisel bilgiler (Hakkımda, yakınların, notlar, kayıtlı yerler), Bağlam hafızası,
   Belgelerim.</li>
   <li>Uygulamayı kaldırmak telefondaki bütün Lala verisini siler.</li>
 </ul>
 
-<h2 id="sunucu">2. Sunucudaki kayıtların (uygulamadan)</h2>
-<p><strong>Ayarlar › Gizlilik ve veriler › Sunucudaki kaydımı sil</strong>. Kayıt veritabanından hemen silinir ve geri
-alınamaz; Google'ın altyapısından tamamen kalkması Google Cloud'un silme sürecine tabidir. Kayıt grupları (günlük hak ve
-tanışma, satın alma izleri, “Yanıtı bildir”) ayrı ayrı silinir: biri silinemezse ekran hangisinin kaldığını söyler ve
-yeniden denemede yalnız onu gönderir; sayfadan çıksan da silme sürer, sonucu sayfada görürsün.</p>
-<div class="table-wrap"><table>
-  <tr><th>Kayıt</th><th>Ne olur</th><th>Neden</th></tr>
-  <tr><td>Önceki günlerin günlük hak sayımı (son 10 gün; daha eskisi zaten kendiliğinden silinmiştir)</td><td>Silinir</td><td>—</td></tr>
-  <tr><td>Bugünün günlük hak sayımı</td><td>Tur numaraları silinir; bugünkü sayı gün bitene dek kalır</td><td>Silinseydi bugünün hakkı yeniden açılırdı (kötüye kullanımı önleme)</td></tr>
-  <tr><td>Tanışma hakkı (canlı konuşma 5 dk, 10 Öğren sorusu)</td><td>Silinmez, “kullanıldı” işaretine indirgenir; kalan tanışma hakkın da kapanır</td><td>Birer kez verilen hak yeniden açılmasın diye; son kullanımdan 1 yıl sonra kendiliğinden silinir</td></tr>
-  <tr><td>Mesaj paketi ve Lala Artı kaydı</td><td>Kullanım izleri (tur numaraları, oluşturulma ve güncellenme zamanı, önceki günlerden kalan günlük sayaçlar) silinir; bakiye ve abonelik durumu kalır. Telefon bu telefonda görülen son dört paketin ve son dört Lala Artı satın almasının (biten, askıdaki, bekleyen ve plan değişiminde yerine yenisi geçen dahil) jetonunu bilir; plan değişiminden önceki eski abonelik kaydı da sadeleşir. Başka telefonda ya da daha önce alınanlar için 3. bölümdeki sipariş numarası yolu</td><td>Satın aldığın hakkı kaybetmemen ve iadelerin işlenebilmesi için. Bakiyesi süren paketin kaydı süresizdir (bakiye bitince kapanır); kapanmış kayıt 180 gün sonra kendiliğinden silinir</td></tr>
-  <tr><td>“Yanıtı bildir” bildirimlerin</td><td>Telefonun kimliğini sakladığı bildirimler silinir (uygulamanın her sürümünde)</td><td>Bildirim cihaz kimliği taşımaz; kimliği telefonda olmayanlar en geç 90 gün içinde silinir</td></tr>
-  <tr><td>Satın alma onayı kaydı (jeton karması, ürün, koşulların ve onay metninin sürüm numarası, onay zamanı) ve fesih kaydı (ilk isteğin, son denemenin, Google Play'e her iptal gönderiminin, tamamlanmanın ve son denetimin zamanı; her iptal anındaki dönem sonu; durum; abonelik bu yolla bitmese de tutulur)</td><td>Silinmez; 3 yıl sonra kendiliğinden silinir</td><td>Yasal saklama (Mesafeli Sözleşmeler Yönetmeliği md. 20)</td></tr>
-</table></div>
-<p>İsteğe yalnız telefonuna özel anahtarın tek yönlü karması, satın alma jetonların ya da bildirim kimliklerin gider (her
-biri ayrı istekle); içerik gitmez. Lala Artı abonesiyken hak isteğinde karma gitmez, ama bu silme isteğinde gider (eski
-günlük sayımın da bulunabilsin diye). Uygulamanın hak sunucusu kullanmayan sürümünde bu bölümün adı “Yanıtı bildir
-kayıtlarımı sil”dir ve yalnız bildirimleri siler; o sürümde sunucuda başka kaydın yoktur.</p>
-
-<h2 id="eposta">3. Uygulamayı kullanamıyorsan: e-postayla</h2>
-<ol>
-  <li>Aynı ekranda gösterilen <strong>silme kodunu</strong> kopyala (8'er karakterlik 8 grup). Kodu Lala'nın sunucusu,
-  bulut bu telefonda ilk çalıştıktan sonra bir kez üretir; telefonunda saklanır ve internetsiz de görünür. Kod telefonuna
-  özel anahtardan sunucunun gizli anahtarıyla türetilir ama ondan geri hesaplanamaz: kodu gören biri anahtarını bulamaz,
-  başka bir telefonun kodunu da kendi başına hesaplayamaz (kodu yalnız sunucu, o telefonun karmasıyla verir). Kodu almak
-  için, bulut açıkken, sunucuya yalnız uygulamanın sürümü ve hak isteğinde zaten giden karma gider; sunucu ikisini de
-  saklamaz. Bulut kapalıyken ve Lala Artı abonesiyken bu karma gitmediği için kod da istenmez; kaydını yine
-  uygulamadaki düğmeyle silebilirsin. “Tüm Lala verilerini sil” kodu silmez. Uygulamayı kaldırıp aynı telefona yeniden
-  kurarsan, bulut yeniden bir kez çalışınca aynı kod yeniden gelir; telefon fabrika ayarlarına döndüyse eski kod
-  bulunamaz ve eski kayıtlar aşağıdaki sürelerde kendiliğinden silinir. Telefonun sunucunun doğrulamasından geçemediği
-  için uygulamadan silemiyorsan da bu saklanan kod işe yarar.</li>
-  <li>Paket ya da Lala Artı kaydın için (uygulamayı kaldırdıysan ya da telefonunu değiştirdiysen) Google Play
-  makbuzundaki <strong>sipariş numarasını</strong> (GPA. ile başlar) ve Google Play'in o satın alma için gönderdiği makbuz
-  e-postasını, satın aldığın Google hesabının adresinden ilet. Kodun yoksa yalnız bunu göndermen yeter.</li>
-  <li>Kodu ve / veya sipariş numarasını
-  <a href="mailto:yusufplt0109@gmail.com?subject=Lala%20kay%C4%B1t%20silme">yusufplt0109@gmail.com</a> adresine
-  “Lala kayıt silme” konusuyla gönder.</li>
-  <li>En geç 30 gün içinde, ücretsiz olarak gün sayımını, tanışma kaydını ve satın alma kaydının kullanım izlerini
-  yukarıdaki gibi siler ve sana yanıt veririz. Kod, sipariş numarası, makbuz ve e-postan yalnız bu istek için kullanılır
-  ve talebin sonuçlandıktan sonra en geç 30 gün içinde silinir.</li>
-</ol>
-<p>Kod yalnız günlük hak ve tanışma kayıtlarını bulur; satın alma kaydı sipariş numarasıyla bulunur. “Yanıtı bildir”
-kayıtları yalnız uygulamadaki düğmeyle silinebilir (kimlikleri yalnız telefondadır); ötekiler en geç 90 gün içinde
-kendiliğinden silinir.</p>
-
-<h2 id="sureler">4. Kendiliğinden silinme süreleri</h2>
+<h2 id="eposta">2. Önceki bir dahili test sürümünden kalan sunucu kayıtları</h2>
+<p>Bu bölüm yalnız Lala'nın kapalı dahili testine katılıp o sürümde Lala hesabıyla bulutu ya da satın almayı kullandıysan
+geçerlidir. O sürümün sunucusunda adını, e-postanı ya da telefon numaranı taşımayan, takma adlı ve süreli kayıtlar
+olabilir. Bu sürüm sunucuya bağlanmadığı için uygulamada silme düğmesi yoktur; kayıtlar kendiliğinden silinir:</p>
 <ul>
   <li>Günlük hak sayımı: gün bitince (Türkiye saatiyle gece yarısı) 48 saat sonra.</li>
-  <li>Tanışma hakkı: son kullanımdan 1 yıl sonra.</li>
-  <li>Mesaj paketi ve abonelik: biter, iade edilir ya da yerine yenisi geçerse 180 gün sonra. Bakiyesi süren paketin
+  <li>Tanışma hakkı (“kullanıldı” işareti): son kullanımdan 1 yıl sonra.</li>
+  <li>Mesaj paketi ve abonelik kaydı: biter, iade edilir ya da yerine yenisi geçerse 180 gün sonra. Bakiyesi süren paketin
   kaydı süresizdir: bakiye bitince kapanır ve 180 gün sonra silinir.</li>
-  <li>Satın alma onayı kaydı ve fesih kaydı: 3 yıl sonra.</li>
-  <li>“Yanıtı bildir” bildirimleri: gönderildikten 90 gün sonra (en geç 90 gün içinde).</li>
-  <li>Silme ve KVKK başvuru e-postaların: talebin sonuçlandıktan sonra en geç 30 gün içinde.</li>
-  <li>Veritabanı süresi geçen kaydı genellikle 24 saat içinde siler.</li>
+  <li>“Yanıtı bildir” bildirimleri: gönderildikten 90 gün sonra.</li>
+  <li>Satın alma onayı kaydı ve fesih kaydı: yasal saklama oldukları için silinmez, 3 yıl sonra kendiliğinden silinir
+  (Mesafeli Sözleşmeler Yönetmeliği md. 20).</li>
+</ul>
+<p>Daha önce silinmelerini istersen
+<a href="mailto:yusufplt0109@gmail.com?subject=Lala%20kay%C4%B1t%20silme">yusufplt0109@gmail.com</a> adresine “Lala kayıt
+silme” konusuyla yaz: elinde varsa test sürümünün gösterdiği <strong>silme kodunu</strong> (8'er karakterlik 8 grup) ve
+paket ya da abonelik kaydı için Google Play makbuzundaki <strong>sipariş numarasını</strong> (GPA. ile başlar) satın aldığın
+Google hesabının adresinden gönder. En geç 30 gün içinde ücretsiz olarak sileriz ve sana yanıt veririz. Kod olmadan günlük
+hak ve tanışma kaydı bulunamaz; onlar yukarıdaki sürelerde kendiliğinden silinir.</p>
+
+<h2 id="sureler">3. E-postaların</h2>
+<ul>
+  <li>“Yanıtı bildir” e-postaların: en geç 90 gün içinde silinir.</li>
+  <li>Silme ve KVKK başvuru e-postaların: talebin sonuçlandıktan sonra en geç 30 gün içinde silinir.</li>
 </ul>
 
-<h2 id="diger">5. Başka şirketlerdeki veriler</h2>
+<h2 id="diger">4. Başka şirketlerdeki veriler</h2>
 <ul>
-  <li>Buluta (Google; kendi anahtarınla Anthropic ya da OpenAI) gönderilmiş mesajlar o şirketlerin saklama koşullarına
-  tabidir; Lala bunları silemez. Ayrıntı <a href="./#tr">gizlilik politikasında</a>.</li>
-  <li>Kullanım verisi ve çökme raporu (Firebase Analytics, Crashlytics): uygulamanın bu seçeneği göstermeyen sürümünde
-  kullanım verisi ve çökme raporu hiç gönderilmez; bugünkü sürüm böyledir (kurulumda sorulmaz, Ayarlar'da seçeneği
-  yoktur). İleride bir sürümde açılırsa önce izin sorulur; o zaman kullanım verisi Google'da en çok 2 ay tutulur, çökme
-  raporları Google'ın belirlediği süreye tabidir; veri takma adlıdır (adın, e-postan yoktur), Ayarlar › Gizlilik ve
-  veriler › Kullanım verisi'nden kapatırsın, “Tüm Lala verilerini sil” telefondaki kimliği sıfırlar ve eski kimliğe
-  bağlı veri bu süre dolunca silinir.</li>
-  <li>Satın almalar ve ödeme bilgin Google Play hesabındadır; iade ve satın alma geçmişi Google Play'den yönetilir.</li>
+  <li>Bu sürümde bulut yoktur; buluttaki yapay zekâya hiçbir şey gönderilmez. Önceki bir dahili test sürümünde buluta
+  (Google; kendi anahtarınla Anthropic ya da OpenAI) gönderilmiş mesajlar o şirketlerin saklama koşullarına tabidir; Lala
+  bunları silemez.</li>
+  <li>Kullanım verisi ve çökme raporu (Firebase Analytics, Crashlytics): bu sürümde Firebase hiç başlatılmaz; kullanım
+  verisi ve çökme raporu hiç gönderilmez.</li>
+  <li>Sesli girişte telefonunun ses tanıma servisini seçtiysen sesin o servise (çoğu telefonda Google) gider; onun kaydı
+  servisin koşullarına tabidir. Ayrıntı <a href="./#tr">gizlilik politikasında</a>.</li>
 </ul>
 <p>Haklarının tamamı (KVKK md. 11) ve başvuru yolu <a href="./#kvkk-aydinlatma">KVKK aydınlatma metninde</a>.</p>
 </article>
@@ -159,105 +119,67 @@ kendiliğinden silinir.</p>
 
 <!-- ───────────────────────────── ENGLISH ───────────────────────────── -->
 <article id="en" lang="en">
+<!-- LALA_KAPSAM: BULUTSUZ -->
 <h1>Deleting Lala data</h1>
-<p class="meta"><strong>Last updated:</strong> 2 December 2026</p>
+<p class="meta"><strong>Last updated:</strong> 5 December 2026</p>
 <p class="meta">This is a translation. If the two versions differ, the Turkish version prevails.</p>
 
 <div class="summary">
-  <p>Lala has no accounts: no name, email or password is asked for. Most of your data lives only on your phone and is
-  deleted from inside the app. If you used the cloud with your Lala account or bought something, Lala's server also holds
-  time-limited, pseudonymous records that carry no name, email or phone number (found only with the key on your phone or
-  the deletion code); you can have those deleted from the app or by email too. The purchase consent and termination
-  records are kept by law and aren't deleted; they delete themselves after 3 years (below).</p>
+  <p>Lala has no accounts: no name, email or password is asked for. This version has no cloud, no server and no purchases;
+  Lala's server keeps no record about you. Your data lives only on your phone and is deleted from inside the app. Only the
+  emails you send yourself reach us, and they are deleted within the periods below.</p>
 </div>
 
 <h2 id="en-phone">1. Data on your phone</h2>
 <ul>
-  <li><strong>Settings › Privacy &amp; data › Delete all Lala data</strong> deletes all Lala data on the phone, withdraws your
-  cloud consent and deletes your own API key; so deleted records don't remain in the database file, the file is rewritten
-  (compacted). This version doesn't collect usage data; in a version that does, deleting also withdraws that consent and
-  resets the Analytics ID on the phone. What stays: the record of what you bought (so you don't lose it), your appearance
-  preferences, your retention choice, the list of context memory sources you turned off yourself, your record of
-  accepting the Terms of Use, today's cloud allowance counter (so deleting doesn't reopen the allowance), and your
-  “Report reply” IDs and deletion code, so you can still delete your
-  server record later. Your server record isn't deleted by this: you delete it separately in section 2 below.</li>
+  <li><strong>Settings › Privacy &amp; data › Delete all Lala data</strong> deletes all Lala data on the phone and resets
+  your choice on the Google ML Kit information card; so deleted records don't remain in the database file, the file is
+  rewritten (compacted). What stays: your appearance preferences, your retention choice, the list of context memory
+  sources you turned off yourself and your record of accepting the Terms of Use. If they were left by an earlier internal
+  test version, the purchase record, your “Report reply” IDs and your deletion code also stay on the phone (section 2
+  below).</li>
   <li>To delete items one by one: Settings › Personal info (About me, people close to you, notes, saved places), Context
   memory, My documents.</li>
   <li>Uninstalling the app deletes all Lala data on the phone.</li>
 </ul>
 
-<h2 id="en-server">2. Your records on the server (from the app)</h2>
-<p><strong>Settings › Privacy &amp; data › Delete my server record</strong>. The record is deleted from the database
-immediately and cannot be undone; its complete removal from Google's infrastructure is subject to Google Cloud's deletion
-process. The record groups (daily allowance and trial, purchase traces, “Report reply”) are deleted separately: if one
-can't be deleted, the screen says which one is left and a retry sends only that one; deletion carries on even if you
-leave the page, and you see the result there.</p>
-<div class="table-wrap"><table>
-  <tr><th>Record</th><th>What happens</th><th>Why</th></tr>
-  <tr><td>Daily allowance counts of previous days (the last 10 days; older ones have already deleted themselves)</td><td>Deleted</td><td>—</td></tr>
-  <tr><td>Today's daily allowance count</td><td>Turn numbers are deleted; today's count stays until the day ends</td><td>Deleting it would reopen today's allowance (abuse prevention)</td></tr>
-  <tr><td>Trial allowance (5 min live conversation, 10 Learn questions)</td><td>Not deleted; reduced to a “used” mark, and any trial left is closed</td><td>So a one-time allowance can't be reopened; deleted automatically 1 year after last use</td></tr>
-  <tr><td>Message pack and Lala Plus record</td><td>Usage traces (turn numbers, creation and update times, daily counts left over from earlier days) are deleted; the balance and subscription status stay. Your phone knows the tokens of the last four packs and the last four Lala Plus purchases seen on it (including ended, on-hold, pending and those replaced in a plan change); the old subscription record from before a plan change is trimmed too. For purchases made on another phone or earlier, use the order number route in section 3</td><td>So you keep what you bought and refunds can be handled. A pack with a remaining balance is kept with no time limit (it closes when the balance runs out); a closed record is deleted automatically after 180 days</td></tr>
-  <tr><td>Your “Report reply” reports</td><td>Reports whose ID the phone kept are deleted (in every version of the app)</td><td>Reports carry no device ID; those whose ID isn't on the phone are deleted within 90 days at the latest</td></tr>
-  <tr><td>Purchase consent record (token hash, product, terms and consent text version numbers, time of consent) and termination record (the times of the first request, of the latest attempt, of each cancellation sent to Google Play, of completion and of the last check; the period end at each cancellation; and the status; kept even if the subscription didn't end this way)</td><td>Not deleted; deletes itself after 3 years</td><td>Legal retention (Turkish Distance Contracts Regulation, Art. 20)</td></tr>
-</table></div>
-<p>The request carries only a one-way hash of a key unique to your phone, your purchase tokens or your report IDs (each in
-a separate request); no content. While you're a Lala Plus subscriber the hash isn't sent with allowance requests, but it
-is sent with this deletion request (so your older daily counts can be found). In the version of the app that doesn't use
-the allowance server, this section is called “Delete my Report reply records” and deletes only reports; that version has
-no other record on the server.</p>
-
-<h2 id="en-email">3. If you can't use the app: by email</h2>
-<ol>
-  <li>Copy the <strong>deletion code</strong> shown on the same screen (8 groups of 8 characters). Lala's server makes the
-  code once, after the cloud has first worked on this phone; it's kept on your phone and shows without internet too. The
-  code is derived from a key unique to your phone with the server's secret key, but can't be worked back: someone who sees
-  it can't find your key or work out another phone's code on their own (only the server issues a code, for that phone's
-  hash). To get it, while the cloud is on, only the app's version and the hash that the allowance request already sends go
-  to the server; the server keeps neither. While the cloud is off, and while you're a Lala Plus subscriber, that hash isn't
-  sent, so the code isn't requested either; you can still delete your record with the button in the app. “Delete all Lala
-  data” doesn't delete the code. If you uninstall and reinstall the app on the same phone, the same code comes back once
-  the cloud has worked again; after a factory reset the old code can't be found and the old records delete themselves
-  after the periods below. The stored code also helps if you can't delete from the app because your phone doesn't pass
-  the server's verification.</li>
-  <li>For your pack or Lala Plus record (if you uninstalled the app or changed phones), forward the <strong>order
-  number</strong> on your Google Play receipt (it starts with GPA.) and the receipt email Google Play sent for that
-  purchase, from the address of the Google account you bought with. If you have no code, this alone is enough.</li>
-  <li>Send the code and / or the order number to
-  <a href="mailto:yusufplt0109@gmail.com?subject=Lala%20record%20deletion">yusufplt0109@gmail.com</a> with the subject
-  “Lala record deletion”.</li>
-  <li>Within 30 days at the latest, free of charge, we delete the daily counts, the trial record and the usage traces of
-  the purchase record as above and reply to you. The code, the order number, the receipt and your email are used only for
-  this request and deleted at most 30 days after your request is resolved.</li>
-</ol>
-<p>The code only finds daily allowance and trial records; the purchase record is found with the order number. “Report
-reply” records can only be deleted with the button in the app (their IDs are only on your phone); the others delete
-themselves within 90 days at the latest.</p>
-
-<h2 id="en-periods">4. Automatic deletion periods</h2>
+<h2 id="en-email">2. Server records left by an earlier internal test version</h2>
+<p>This section applies only if you took part in Lala's closed internal test and used the cloud with your Lala account or
+bought something in that version. That version's server may hold time-limited, pseudonymous records that carry no name,
+email or phone number. This version doesn't connect to the server, so the app has no delete button; the records delete
+themselves:</p>
 <ul>
   <li>Daily allowance count: 48 hours after the day ends (midnight Türkiye time).</li>
-  <li>Trial allowance: 1 year after last use.</li>
-  <li>Message pack and subscription: 180 days after it ends, is refunded or is replaced by a new one. A pack with a
+  <li>Trial allowance (the “used” mark): 1 year after last use.</li>
+  <li>Message pack and subscription record: 180 days after it ends, is refunded or is replaced by a new one. A pack with a
   remaining balance is kept with no time limit: it closes when the balance runs out and is deleted 180 days later.</li>
-  <li>Purchase consent record and termination record: after 3 years.</li>
-  <li>“Report reply” reports: 90 days after they are sent (within 90 days at the latest).</li>
-  <li>Your deletion and KVKK request emails: at most 30 days after your request is resolved.</li>
-  <li>The database usually deletes an expired record within 24 hours.</li>
+  <li>“Report reply” reports: 90 days after they are sent.</li>
+  <li>Purchase consent record and termination record: kept by law and not deleted; they delete themselves after 3 years
+  (Distance Contracts Regulation Art. 20).</li>
+</ul>
+<p>If you want them deleted sooner, write to
+<a href="mailto:yusufplt0109@gmail.com?subject=Lala%20record%20deletion">yusufplt0109@gmail.com</a> with the subject “Lala
+record deletion”: if you have it, send the <strong>deletion code</strong> the test version showed (8 groups of 8 characters)
+and, for a pack or subscription record, the <strong>order number</strong> on your Google Play receipt (starting with GPA.)
+from the address of the Google account you bought with. We delete them free of charge and answer you within 30 days at the
+latest. Without the code the daily allowance and trial records can't be found; they delete themselves within the periods
+above.</p>
+
+<h2 id="en-periods">3. Your emails</h2>
+<ul>
+  <li>Your “Report reply” emails: deleted within 90 days at the latest.</li>
+  <li>Your deletion and KVKK request emails: deleted at most 30 days after your request is resolved.</li>
 </ul>
 
-<h2 id="en-others">5. Data held by other companies</h2>
+<h2 id="en-others">4. Data held by other companies</h2>
 <ul>
-  <li>Messages sent to the cloud (Google; Anthropic or OpenAI with your own key) are subject to those companies' retention
-  terms; Lala can't delete them. Details in the <a href="./#en">privacy policy</a>.</li>
-  <li>Usage data and crash reports (Firebase Analytics, Crashlytics): a version of the app that doesn't show this option
-  sends no usage data or crash reports at all; today's version is like this (you're not asked during setup and there's no
-  option in Settings). If a future version turns it on, you're asked first; then usage data is kept by Google for at most
-  2 months and crash reports are subject to the period Google sets; the data is pseudonymous (no name or email), you turn
-  it off under Settings › Privacy &amp; data › Usage data, “Delete all Lala data” resets the ID on the phone, and data tied
-  to the old ID is deleted when that period ends.</li>
-  <li>Purchases and your payment details are in your Google Play account; refunds and purchase history are managed in
-  Google Play.</li>
+  <li>This version has no cloud; nothing is sent to a cloud AI. Messages sent to the cloud (Google; Anthropic or OpenAI with
+  your own key) in an earlier internal test version are subject to those companies' retention terms; Lala can't delete
+  them.</li>
+  <li>Usage data and crash reports (Firebase Analytics, Crashlytics): in this version Firebase is never started; no usage
+  data or crash reports are sent at all.</li>
+  <li>If you chose your phone's speech recognition service for voice input, your voice goes to that service (Google on most
+  phones); its records are subject to that service's terms. Details in the <a href="./#en">privacy policy</a>.</li>
 </ul>
 <p>All your rights and how to exercise them are in the <a href="./#kvkk-notice">KVKK notice</a>.</p>
 </article>
